@@ -1,0 +1,177 @@
+import { memo, useState, useRef, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Orbit,
+  PawPrint,
+  RefreshCw,
+  ChevronDown,
+  Binary,
+  ArrowUpRight,
+  Info,
+  X,
+} from "lucide-react";
+import { loadGenerator } from "./wasm";
+import { planet } from "./planet";
+import { Creature } from "./Creature";
+import "./style.css";
+
+const Planet = memo(function Planet({ index }: { index: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext("2d")!;
+    ctx.clearRect(0, 0, 320, 240);
+    planet(ctx, index);
+  }, [index]);
+  return <canvas aria-hidden="true" ref={ref} width="320" height="240" />;
+});
+
+function App({
+  generate,
+}: {
+  generate: Awaited<ReturnType<typeof loadGenerator>>;
+}) {
+  const [phrase, setPhrase] = useState(() => generate(12));
+  const [creatures, setCreatures] = useState(false);
+  const [selected, select] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { words, entropy, checksum } = phrase;
+  const current = words[selected];
+  function renew(n: number) {
+    select(0);
+    setPhrase(generate(n));
+  }
+  return (
+    <>
+      <header>
+        <div className="wrap">
+          <strong>
+            <Orbit size={26} /> BIP39
+          </strong>
+          <a href="https://github.com/GuilhermeAlbert/bip39">
+            GitHub <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </header>
+      <main className="wrap">
+        <h1>Mnemonic explorer</h1>
+        <p>
+          Generate a BIP39 phrase and see how each word maps to a planet or a
+          creature.
+        </p>
+        <div className="bar">
+          <div className="tabs">
+            <button
+              aria-pressed={!creatures}
+              onClick={() => setCreatures(false)}
+            >
+              <Orbit /> Universe
+            </button>
+            <button aria-pressed={creatures} onClick={() => setCreatures(true)}>
+              <PawPrint /> Creatures
+            </button>
+          </div>
+          <div className="actions">
+            <label>
+              <select
+                aria-label="Phrase length"
+                value={words.length}
+                onChange={(e) => renew(Number(e.target.value))}
+              >
+                {[12, 15, 18, 21, 24].map((n) => (
+                  <option key={n} value={n}>
+                    {n} words
+                  </option>
+                ))}
+              </select>
+              <ChevronDown />
+            </label>
+            <button className="primary" onClick={() => renew(words.length)}>
+              <RefreshCw /> Generate
+            </button>
+          </div>
+        </div>
+        <div className="grid">
+          {words.map(({ word, index }, i) => (
+            <button
+              className="card"
+              key={i}
+              onClick={() => {
+                select(i);
+                dialog.current!.showModal();
+              }}
+            >
+              <span className="number">{String(i + 1).padStart(2, "0")}</span>
+              {creatures ? (
+                <Creature index={index} />
+              ) : (
+                <Planet index={index} />
+              )}
+              <span>{word}</span>
+            </button>
+          ))}
+        </div>
+        <details>
+          <summary>
+            <Binary /> Entropy &amp; checksum{" "}
+            <small>
+              {entropy.length} + {checksum.length} bits
+            </small>
+            <ChevronDown />
+          </summary>
+          <p>
+            Each word encodes 11 bits. The final {checksum.length} bits come
+            from the SHA-256 hash of the entropy.
+          </p>
+          <code>
+            {entropy.match(/.{8}/g)?.join(" ")} <mark>{checksum}</mark>
+          </code>
+        </details>
+        <footer>
+          <Info size={16} />
+          For demonstration only. Never use these words to secure a wallet.
+        </footer>
+      </main>
+      <dialog ref={dialog} aria-label="Word details">
+        <button
+          className="close"
+          aria-label="Close"
+          onClick={() => dialog.current!.close()}
+        >
+          <X />
+        </button>
+        {creatures ? (
+          <Creature index={current.index} />
+        ) : (
+          <Planet index={current.index} />
+        )}
+        <h2>{current.word}</h2>
+        <p>
+          Word {selected + 1} of {words.length} · Index {current.index} of
+          0–2047
+        </p>
+        <code>
+          {selected === words.length - 1 ? (
+            <>
+              {current.bits.slice(0, -checksum.length)}
+              <mark>{checksum}</mark>
+            </>
+          ) : (
+            current.bits
+          )}
+        </code>
+        {selected === words.length - 1 && (
+          <p>Highlighted bits are the checksum.</p>
+        )}
+      </dialog>
+    </>
+  );
+}
+const root = createRoot(document.getElementById("root")!);
+loadGenerator()
+  .then((generate) => root.render(<App generate={generate} />))
+  .catch(() =>
+    root.render(
+      <main>Could not load the generator. Please reload the page.</main>,
+    ),
+  );
