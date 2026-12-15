@@ -14,10 +14,15 @@ export function VisualGrid({
   creatures: boolean;
 }): ReactNode {
   const { words, checksum } = phrase;
+
   const [selected, select] = useState(0);
+
   const dialog = useRef<HTMLDialogElement>(null);
+
   const current = words[selected];
+
   if (!current) return null;
+
   return (
     <>
       <div className="grid">

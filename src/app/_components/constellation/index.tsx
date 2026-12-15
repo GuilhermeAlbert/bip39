@@ -5,8 +5,10 @@ import { randomStream } from '@/lib/planet';
 // Coordinates depend only on the word index. Repeated words revisit the same star.
 const stars = Array.from({ length: 2048 }, (_, index) => {
   const random = randomStream(index * 5171);
+
   return { cx: 12 + random() * 876, cy: 12 + random() * 266 };
 });
+
 const sky = (
   <g fill="#a4baff" opacity=".45">
     {stars.map((star, index) => (
@@ -18,9 +20,12 @@ const sky = (
 export function Constellation({ words }: Phrase): ReactNode {
   const points = words.map(({ index, word }) => {
     const star = stars[index];
+
     if (!star) throw Error('Unknown star');
+
     return { ...star, word };
   });
+
   return (
     <svg
       className="sky"

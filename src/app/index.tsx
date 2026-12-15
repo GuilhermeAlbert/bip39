@@ -6,7 +6,6 @@ import { PhraseDetails } from './_components/phrase-details';
 import { VisualGrid } from './_components/visual-grid';
 import { VisualControls } from './_components/visual-controls';
 import { Wallet } from './_components/wallet';
-
 import { Addresses } from './_components/addresses';
 import { About } from './_components/about';
 
@@ -16,6 +15,7 @@ const sections = [
   'Restore from codes',
   'About',
 ] as const;
+
 const confirmReplacement = () =>
   window.confirm(
     'Replace the current phrase and all its addresses? You will need the original recovery words to access this wallet again.',
@@ -27,12 +27,17 @@ export function App({
   generate: (count: number) => Phrase;
 }): ReactNode {
   const [section, open] = useState<(typeof sections)[number]>('Explore');
+
   const [phrase, setPhrase] = useState(() => generate(12));
+
   const [creatures, setCreatures] = useState(false);
+
   const { words, entropy } = phrase;
+
   function renew(n: number) {
     if (confirmReplacement()) setPhrase(generate(n));
   }
+
   return (
     <>
       <SiteHeader />
@@ -56,6 +61,7 @@ export function App({
             creatures={creatures}
             onRestore={({ phrase, creatures }) => {
               if (phrase.entropy !== entropy && !confirmReplacement()) return;
+
               setPhrase(phrase);
               open('Explore');
               setCreatures(creatures);

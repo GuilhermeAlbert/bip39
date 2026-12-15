@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Star } from 'lucide-react';
+
 export function SiteHeader(): ReactNode {
   return (
     <header>

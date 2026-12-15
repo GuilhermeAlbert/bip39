@@ -7,11 +7,14 @@ import { codeFor, readCodes } from './visual.ts';
 test('both visual alphabets preserve all word counts and repeated words', () => {
   for (const length of [16, 20, 24, 28, 32]) {
     const original = entropyToMnemonic(new Uint8Array(length), wordlist);
+
     for (const mode of [true, false]) {
       const codes = original
         .split(' ')
         .map((w) => codeFor(wordlist.indexOf(w), mode));
+
       const result = readCodes(codes.join(' '));
+
       assert.equal(result.creatures, mode);
       assert.equal(result.phrase.words.map((w) => w.word).join(' '), original);
     }

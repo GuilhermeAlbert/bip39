@@ -22,26 +22,38 @@ export const standards = [
 ] as const;
 
 type Standard = (typeof standards)[number];
+
 const bip84Versions = { public: 0x04b24746, private: 0x04b2430c };
 
 export function accountFor(mnemonic: string, standard: Standard) {
   const seed = mnemonicToSeedSync(mnemonic);
+
   const versions = standard.purpose === 84 ? bip84Versions : undefined;
+
   const path = 'm/' + standard.purpose + "'/0'/0'";
+
   const root = HDKey.fromMasterSeed(seed, versions);
+
   seed.fill(0);
+
   try {
     const account = root.derive(path);
+
     account.wipePrivateData();
+
     const receive = account.deriveChild(0);
+
     return {
       path,
       zpub: standard.purpose === 84 ? account.publicExtendedKey : undefined,
       receivingAddress(index: number) {
         if (!Number.isSafeInteger(index) || index < 0 || index >= 2 ** 31)
           throw RangeError('Invalid receiving index');
+
         const key = receive.deriveChild(index).publicKey;
+
         if (!key) throw Error('Missing public key');
+
         return {
           path: path + '/0/' + index,
           address: standard.encode(key).address,

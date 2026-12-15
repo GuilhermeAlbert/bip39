@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
-
 import { readCodes, codeFor } from '@/engine/bip39/visual';
 import type { Phrase } from '@/engine/bip39/phrase';
 
@@ -14,7 +13,9 @@ export function VisualControls({
   onRestore: (result: ReturnType<typeof readCodes>) => void;
 }): ReactNode {
   const [error, setError] = useState(false);
+
   const field = useRef<HTMLTextAreaElement>(null);
+
   return (
     <section className="restore" data-nosnippet="">
       <h1>Restore from codes</h1>
@@ -36,6 +37,7 @@ export function VisualControls({
         <button
           onClick={() => {
             if (!field.current) return;
+
             field.current.value = phrase.words
               .map((w) => codeFor(w.index, creatures))
               .join(' ');
@@ -48,6 +50,7 @@ export function VisualControls({
           className="primary"
           onClick={() => {
             if (!field.current) return;
+
             try {
               const result = readCodes(field.current.value);
 

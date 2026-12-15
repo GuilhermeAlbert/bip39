@@ -12,6 +12,7 @@ function CopyValue({
   label: string;
 }): ReactNode {
   const [message, setMessage] = useState('');
+
   return (
     <button
       aria-label={'Copy ' + label}
@@ -33,14 +34,19 @@ function CopyValue({
 }
 
 const pageSize = 5;
+
 export function Addresses({ phrase }: { phrase: Phrase }): ReactNode {
   const [purpose, setPurpose] = useState<number>(84);
+
   const [start, setStart] = useState(0);
+
   const standard = standards.find((s) => s.purpose === purpose) ?? standards[2];
+
   const account = useMemo(
     () => accountFor(phrase.words.map((w) => w.word).join(' '), standard),
     [standard, phrase],
   );
+
   const rows = useMemo(
     () =>
       Array.from({ length: pageSize }, (_, n) =>
@@ -48,6 +54,7 @@ export function Addresses({ phrase }: { phrase: Phrase }): ReactNode {
       ),
     [account, start],
   );
+
   return (
     <section className="addresses" data-nosnippet="">
       <h1>Receiving addresses</h1>

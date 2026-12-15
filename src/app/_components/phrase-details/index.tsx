@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Binary, ChevronDown, Sparkles } from 'lucide-react';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { Constellation } from '../constellation';
+
 export function PhraseDetails({
   phrase,
   creatures,
@@ -10,6 +11,7 @@ export function PhraseDetails({
   creatures: boolean;
 }): ReactNode {
   const { entropy, checksum } = phrase;
+
   return (
     <>
       {!creatures && (
