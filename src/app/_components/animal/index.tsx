@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
-import { animalFor } from '@/engine/bip39/animals';
+import type { AnimalCode } from '@/engine/bip39/animals';
 import { images } from './images';
 
-export function Animal({ index }: { index: number }): ReactNode {
-  const { animal, variant } = animalFor(index);
-
+export function Animal({ animal, variant }: AnimalCode): ReactNode {
   const hue = (variant * 137.508) % 360;
 
   return (

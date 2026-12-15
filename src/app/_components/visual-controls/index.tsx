@@ -5,12 +5,12 @@ import {
   type RestoreMode,
   type Session,
 } from '@/engine/bip39/restore';
-import { codeFor } from '@/engine/bip39/visual';
+import { codesFor } from '@/engine/bip39/visual';
 import { Passphrase } from '../passphrase';
 
 const hints: Record<RestoreMode, string> = {
   Codes:
-    'Paste the full codes in order. Use one format throughout, such as U-0000, fox-01 or the older C-0000.',
+    'Paste the full codes in order, including every digit. Use Universe, Animals or legacy C codes.',
   Words:
     'Enter your English BIP39 words in order, separated by spaces or commas.',
   Seed: 'Enter a BIP39 seed as 128 hexadecimal characters.',
@@ -82,9 +82,7 @@ function RestorePanel({
         {mode === 'Codes' && phrase && (
           <button
             onClick={() => {
-              setValue(
-                phrase.words.map((w) => codeFor(w.index, animals)).join(' '),
-              );
+              setValue(codesFor(phrase.words, animals).join(' '));
               setPassphrase(currentPassphrase);
               setError('');
             }}

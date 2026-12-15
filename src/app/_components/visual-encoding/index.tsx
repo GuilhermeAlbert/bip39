@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { Orbit, PawPrint } from 'lucide-react';
+import { animalsFor } from '@/engine/bip39/animals';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { VisualGrid } from '../visual-grid';
 import { PhraseDetails } from '../phrase-details';
@@ -15,6 +16,8 @@ export function VisualEncoding({
   animals: boolean;
   onChange: (animals: boolean) => void;
 }): ReactNode {
+  const animalCodes = animals ? animalsFor(phrase.words) : null;
+
   return (
     <section aria-labelledby="visual-encoding">
       <div className="bar">
@@ -36,8 +39,8 @@ export function VisualEncoding({
           : 'Select a planet to inspect its word and bits.'}{' '}
         Keep the codes private.
       </p>
-      <VisualGrid phrase={phrase} animals={animals} />
-      <PhraseDetails phrase={phrase} animals={animals} />
+      <VisualGrid phrase={phrase} animalCodes={animalCodes} />
+      <PhraseDetails phrase={phrase} animalCodes={animalCodes} />
     </section>
   );
 }

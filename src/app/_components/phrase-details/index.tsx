@@ -1,32 +1,33 @@
 import type { ReactNode } from 'react';
 import { House, Binary, ChevronDown, Sparkles } from 'lucide-react';
+import type { AnimalCode } from '@/engine/bip39/animals';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { Farm } from '../farm';
 import { Constellation } from '../constellation';
 
 export function PhraseDetails({
   phrase,
-  animals,
+  animalCodes,
 }: {
   phrase: Phrase;
-  animals: boolean;
+  animalCodes: AnimalCode[] | null;
 }): ReactNode {
   const { entropy, checksum } = phrase;
 
   return (
     <>
-      {animals ? (
+      {animalCodes ? (
         <details open key="farm">
           <summary>
             <House />
-            Farm <small>{phrase.words.length} animals</small>
+            Farm <small>{animalCodes.length} animals</small>
             <ChevronDown />
           </summary>
           <p>
             The same phrase recreates this farm. Numbers show word order. Keep
             the scene private.
           </p>
-          <Farm words={phrase.words} entropy={entropy} />
+          <Farm animalCodes={animalCodes} entropy={entropy} />
         </details>
       ) : (
         <details open key="sky">
