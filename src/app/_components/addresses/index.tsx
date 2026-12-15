@@ -32,6 +32,51 @@ function CopyValue({
   );
 }
 
+function QrDetails({
+  title,
+  children,
+  className,
+}: {
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const [preview, setPreview] = useState(false);
+  const [pinned, setPinned] = useState(false);
+
+  const visible = pinned || preview;
+
+  return (
+    <details
+      className={className}
+      open={visible}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setPreview(true);
+      }}
+      onPointerLeave={() => setPreview(false)}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return;
+
+        setPreview(false);
+        setPinned(false);
+      }}
+    >
+      <summary
+        onClick={(event) => {
+          event.preventDefault();
+          setPreview(false);
+          setPinned(!pinned);
+        }}
+      >
+        <QrCode />
+        {title}
+        <ChevronDown />
+      </summary>
+      {visible && children}
+    </details>
+  );
+}
+
 const pageSize = 5;
 
 export function Addresses({ source }: { source: Source }): ReactNode {
@@ -98,24 +143,19 @@ export function Addresses({ source }: { source: Source }): ReactNode {
         </div>
       </div>
       <div className="address-list">
-        {rows.map(({ path, address }, i) => (
+        {rows.map(({ path, address }) => (
           <div className="address" key={path}>
             <samp>{path}</samp>
             <samp>{address}</samp>
             <CopyValue value={address} label={'address at ' + path} />
-            <details className="address-qr" open={i === 0}>
-              <summary>
-                <QrCode />
-                Address QR
-                <ChevronDown />
-              </summary>
+            <QrDetails className="address-qr" title="Address QR">
               <QRCodeSVG
                 value={address}
                 marginSize={4}
                 size={180}
                 title={'Receiving address ' + path}
               />
-            </details>
+            </QrDetails>
           </div>
         ))}
       </div>
@@ -127,12 +167,7 @@ export function Addresses({ source }: { source: Source }): ReactNode {
             before using the wallet. This site never checks balances or address
             history.
           </p>
-          <details>
-            <summary>
-              <QrCode />
-              Watch only · Scan account key
-              <ChevronDown />
-            </summary>
+          <QrDetails title="Watch only · Scan account key">
             <div className="watch">
               <QRCodeSVG
                 value={account.zpub}
@@ -150,7 +185,7 @@ export function Addresses({ source }: { source: Source }): ReactNode {
                 <CopyValue value={account.zpub} label="zpub" />
               </div>
             </div>
-          </details>
+          </QrDetails>
           {'passphrase' in source && (
             <details>
               <summary>
