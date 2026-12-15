@@ -1,35 +1,21 @@
 import type { ReactNode } from 'react';
-import { House, Binary, ChevronDown, Sparkles } from '@/app/_components/icons';
-import type { AnimalCode, Phrase } from '@/lib/engine';
-import { Farm } from '../farm';
+import { Binary, ChevronDown, Sparkles } from '@/app/_components/icons';
+import type { Phrase } from '@/lib/engine';
 import { Constellation } from '../constellation';
 
 export function PhraseDetails({
   phrase,
-  animalCodes,
+  showConstellation,
 }: {
   phrase: Phrase;
-  animalCodes: AnimalCode[] | null;
+  showConstellation: boolean;
 }): ReactNode {
   const { entropy, checksum } = phrase;
 
   return (
     <>
-      {animalCodes ? (
-        <details open key="farm">
-          <summary>
-            <House />
-            Farm <small>{animalCodes.length} animals</small>
-            <ChevronDown />
-          </summary>
-          <p>
-            The same phrase recreates this farm. Numbers show word order. Keep
-            the scene private.
-          </p>
-          <Farm animalCodes={animalCodes} layout={phrase.farm} />
-        </details>
-      ) : (
-        <details open key="sky">
+      {showConstellation && (
+        <details open>
           <summary>
             <Sparkles /> Constellation <small>2,048 stars</small>
             <ChevronDown />

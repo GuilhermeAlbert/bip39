@@ -59,8 +59,6 @@ export const EyeOff = icon(
   <path d="m5 4 22 24M10 9q-4 2-8 7 8 12 19 9m-6-19q8-1 15 10l-4 5M12 13a5 5 0 0 0 7 7" />,
 );
 
-export const House = icon(<path d="M3 14 16 3l13 11m-23-2v16h7v-9h6v9h7V12" />);
-
 export const Info = icon(
   <>
     <circle cx="16" cy="16" r="13" />

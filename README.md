@@ -29,7 +29,7 @@ Each word has an index from 0 to 2047 in the [English word list](https://github.
 
 Animals maps each word to one of 2,048 species. The cards use scientific names and [PhyloPic](https://www.phylopic.org/) silhouettes from the CC0 collection (build 564). The catalog includes extinct animals.
 
-Select a card for its recovery code. The first occurrence of `abandon` always gives `abalistes-stellaris`. If a word repeats, the card shows an unused species. A suffix such as `~01` points back to the first occurrence at position 1. The same phrase always recreates the same cards and farm.
+Select a card for its recovery code. The first occurrence of `abandon` always gives `abalistes-stellaris`. If a word repeats, the card shows an unused species. A suffix such as `~01` points back to the first occurrence at position 1. The same phrase always recreates the same cards.
 
 Keep the full codes in order, including any suffixes. Restore still accepts older codes such as `fox-01`, `cow-100` and `C-0000`. Anyone with the codes can recover the words. The BIP39 checksum catches some mistakes, but a valid checksum cannot confirm you recovered the intended wallet.
 

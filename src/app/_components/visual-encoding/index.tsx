@@ -39,7 +39,7 @@ export function VisualEncoding({
         Keep the codes private.
       </p>
       <VisualGrid phrase={phrase} animalCodes={animalCodes} />
-      <PhraseDetails phrase={phrase} animalCodes={animalCodes} />
+      <PhraseDetails phrase={phrase} showConstellation={!animals} />
     </section>
   );
 }
