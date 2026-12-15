@@ -1,6 +1,8 @@
+import { Constellation } from "./Constellation";
 import { memo, useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Sparkles,
   Orbit,
   PawPrint,
   RefreshCw,
@@ -111,6 +113,19 @@ function App({
             </button>
           ))}
         </div>
+        {!creatures && (
+          <details>
+            <summary>
+              <Sparkles /> Constellation <small>2,048 stars</small>
+              <ChevronDown />
+            </summary>
+            <p>
+              Each star represents one word. Follow the line from the gold star
+              in phrase order.
+            </p>
+            <Constellation {...phrase} />
+          </details>
+        )}
         <details>
           <summary>
             <Binary /> Entropy &amp; checksum{" "}
