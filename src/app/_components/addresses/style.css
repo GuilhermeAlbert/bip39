@@ -1,0 +1,95 @@
+.address-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 16px;
+}
+.address {
+  display: grid;
+  grid-template-columns: 170px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+.address + .address {
+  border-top: 1px solid var(--line);
+}
+.addresses samp {
+  overflow-wrap: anywhere;
+  user-select: all;
+  font: 14px/1.55 monospace;
+}
+.address samp:first-child {
+  color: var(--muted);
+}
+.addresses button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.addresses button[title] {
+  color: var(--accent);
+  padding: 0 6px;
+}
+.addresses summary svg:last-child {
+  margin-left: auto;
+}
+.addresses details a,
+.about a {
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.addresses h2,
+.about h2 {
+  margin-top: 32px;
+}
+.watch {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 0 22px;
+}
+.watch > svg {
+  flex: none;
+}
+.watch div {
+  min-width: 0;
+}
+.watch button {
+  margin-top: 8px;
+}
+@media (max-width: 880px) {
+  .address {
+    grid-template-columns: 1fr auto;
+  }
+  .address samp:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  .addresses samp {
+    font-size: 13px;
+  }
+  .watch {
+    flex-direction: column;
+  }
+  .addresses .bar label {
+    width: 100%;
+    flex: auto;
+  }
+}
+.address-qr {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  justify-self: start;
+}
+.address-qr summary {
+  color: var(--accent);
+  height: 32px;
+  font-size: 13px;
+}
+.address-qr > svg {
+  display: block;
+  border-radius: 6px;
+  margin: 6px 0;
+}
