@@ -1,53 +1,57 @@
-textarea {
+.restore .tabs {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.restore .tabs button {
+  white-space: nowrap;
+}
+
+.restore textarea {
+  display: block;
   background: #090a10;
   border: 1px solid #383a48;
   border-radius: 8px;
   resize: vertical;
-  min-height: 90px;
+  margin-bottom: 16px;
   padding: 12px;
   width: 100%;
   color: white;
-  font: 14px/1.6 monospace;
+  font: 16px/1.6 monospace;
 }
-.tools {
+
+.restore .tools {
   display: flex;
   justify-content: end;
-  margin: 12px 0;
+  margin: 16px 0;
   gap: 8px;
   flex-wrap: wrap;
 }
-.tools button {
-  padding: 0 10px;
+
+.restore .tools button {
+  padding: 0 12px;
+  white-space: nowrap;
 }
-[role='alert'] {
+
+.restore button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.restore [role='alert'] {
   color: #ffac9b;
 }
 
-.keys input {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  background: #090a10;
-  border: 1px solid #383a48;
-  border-radius: 8px;
-  padding: 12px;
-  color: white;
-}
+@media (max-width: 420px) {
+  .restore .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
 
-.keys samp {
-  display: block;
-  overflow-wrap: anywhere;
-  margin: 8px 0 18px;
-  user-select: all;
-}
-
-.restore .tabs {
-  flex-wrap: wrap;
-}
-.keys label {
-  display: block;
-  width: auto;
-  height: auto;
-  background: none;
-  border: none;
+  .restore .tools button {
+    width: 100%;
+  }
 }
