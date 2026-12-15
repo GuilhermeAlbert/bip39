@@ -159,68 +159,53 @@ export function Addresses({ source }: { source: Source }): ReactNode {
           </div>
         ))}
       </div>
+      <h2>Import into a wallet</h2>
+      <p>
+        Choose {standard.name} (BIP{standard.purpose}), account 0 at{' '}
+        <samp>{account.path}</samp>. Check that the first receiving address in
+        your wallet matches index 0 here.
+      </p>
       {account.zpub ? (
-        <>
-          <h2>Import into BlueWallet</h2>
-          <p>
-            Compare the first receiving address in BlueWallet with index 0 here
-            before using the wallet. This site never checks balances or address
-            history.
-          </p>
-          <QrDetails title="Watch only · Scan account key">
-            <div className="watch">
-              <QRCodeSVG
-                value={account.zpub}
-                size={192}
-                marginSize={4}
-                title="Native SegWit public account key"
-              />
-              <div>
-                <p>
-                  In BlueWallet, tap + → Import wallet → Scan. This zpub reveals
-                  the entire account history and future addresses. It cannot
-                  authorize spending.
-                </p>
-                <samp>{account.zpub}</samp>
-                <CopyValue value={account.zpub} label="zpub" />
-              </div>
+        <QrDetails title="Watch only · Scan account key">
+          <div className="watch">
+            <QRCodeSVG
+              value={account.zpub}
+              size={192}
+              marginSize={4}
+              title="Native SegWit public account key"
+            />
+            <div>
+              <p>
+                In a wallet that supports watch-only accounts, scan this QR or
+                paste the zpub. Anyone with it can see the account history and
+                future addresses. It cannot authorize spending.
+              </p>
+              <samp>{account.zpub}</samp>
+              <CopyValue value={account.zpub} label="zpub" />
             </div>
-          </QrDetails>
-          {'passphrase' in source && (
-            <details>
-              <summary>
-                Full access · Recovery words
-                <ChevronDown />
-              </summary>
-              <p>
-                In BlueWallet, tap + → Import wallet. Enter the words from
-                Explore in order, separated by spaces, without numbers.{' '}
-                {source.passphrase
-                  ? 'Use the same BIP39 passphrase.'
-                  : 'Leave the passphrase empty.'}{' '}
-                Select Native SegWit (BIP84), account {account.path}, if
-                prompted.
-              </p>
-              <p>
-                Keep your recovery details private. For funds you intend to
-                keep, generate your wallet in BlueWallet or on a hardware wallet
-                instead of a hosted web page.
-              </p>
-              <a
-                href="https://bluewallet.io/docs/import-wallet/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                BlueWallet import guide ↗
-              </a>
-            </details>
-          )}
-        </>
+          </div>
+        </QrDetails>
       ) : (
-        <p>
-          For BlueWallet import instructions, select Native SegWit · BIP84. Each
-          format uses a different account path.
-        </p>
+        <p>The watch-only account QR is available for Native SegWit (BIP84).</p>
+      )}
+      {'passphrase' in source && (
+        <details>
+          <summary>
+            Full access · Recovery words
+            <ChevronDown />
+          </summary>
+          <p>
+            Choose recovery by BIP39 words in your wallet. Enter the words from
+            Explore in order, without the numbers.{' '}
+            {source.passphrase
+              ? 'Enter the exact same BIP39 passphrase in the separate passphrase field.'
+              : 'Leave the BIP39 passphrase empty.'}
+          </p>
+          <p>
+            For real funds, generate your words directly in a trusted wallet app
+            or on a hardware wallet.
+          </p>
+        </details>
       )}
     </section>
   );

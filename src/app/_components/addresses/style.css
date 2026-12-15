@@ -33,7 +33,6 @@
 .addresses summary svg:last-child {
   margin-left: auto;
 }
-.addresses details a,
 .about > a {
   color: var(--accent);
   margin-bottom: 18px;
