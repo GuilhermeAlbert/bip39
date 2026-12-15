@@ -1,0 +1,35 @@
+header {
+  border-bottom: 1px solid #24252d;
+}
+header .wrap {
+  height: 72px;
+}
+strong {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+}
+
+.star-link {
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  gap: 8px;
+  background: var(--surface);
+  border-radius: 9px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.star-link svg {
+  color: #ffd27d;
+}
+.star-link:hover,
+.star-link:focus-visible {
+  border-color: var(--accent);
+}
+.star-link:hover svg {
+  fill: currentColor;
+}
+@media (max-width: 700px) {
+  header .wrap {
+    height: 58px;
+  }
+}

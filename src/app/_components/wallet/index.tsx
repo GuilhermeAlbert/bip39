@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { ChevronDown, WalletCards, Eye, EyeOff } from 'lucide-react';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { addresses } from '@/engine/bip39/addresses';
 
-export function Wallet({ phrase }: { phrase: Phrase }) {
+export function Wallet({ phrase }: { phrase: Phrase }): ReactNode {
   const [visible, show] = useState(true);
   const rows = useMemo(
     () => addresses(phrase.words.map((w) => w.word).join(' ')),

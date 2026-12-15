@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
 import { ChevronDown, ScanLine } from 'lucide-react';
 import { readCodes, codeFor } from '@/engine/bip39/visual';
@@ -11,7 +12,7 @@ export function VisualControls({
   phrase: Phrase;
   creatures: boolean;
   onRestore: (result: ReturnType<typeof readCodes>) => void;
-}) {
+}): ReactNode {
   const [error, setError] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
   return (

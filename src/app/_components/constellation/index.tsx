@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { type Phrase } from '@/engine/bip39/phrase';
 import { randomStream } from '@/lib/planet';
 
@@ -14,7 +15,7 @@ const sky = (
   </g>
 );
 
-export function Constellation({ words }: Phrase) {
+export function Constellation({ words }: Phrase): ReactNode {
   const points = words.map(({ index, word }) => {
     const star = stars[index];
     if (!star) throw Error('Unknown star');

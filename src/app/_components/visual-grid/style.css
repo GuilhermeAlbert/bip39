@@ -1,0 +1,113 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: auto;
+  padding: 13px 0 17px;
+  gap: 0;
+  flex-direction: column;
+  border: 1px solid #2a2b38;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #191b29, #101117);
+  font:
+    500 16px ui-monospace,
+    monospace;
+}
+.card:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 20%;
+  z-index: -1;
+  opacity: 0.44;
+  background-image:
+    radial-gradient(#a9b5e9 0.7px, transparent 1px),
+    radial-gradient(#f4f0ff 0.6px, transparent 0.9px),
+    radial-gradient(#bbb9d6 0.5px, transparent 1px);
+  background-size:
+    53px 47px,
+    71px 61px,
+    23px 37px;
+  mask-image: linear-gradient(black 50%, transparent);
+}
+.card:nth-child(even):before {
+  transform: scaleX(-1);
+}
+.card:hover {
+  border-color: #9485e1;
+  background-color: #222333;
+}
+.card canvas,
+.card svg {
+  width: 100%;
+  height: auto;
+  transition: transform 0.2s;
+}
+.card:hover canvas,
+.card:hover svg {
+  transform: scale(1.06);
+}
+.number {
+  position: absolute;
+  top: 11px;
+  left: 12px;
+  font-size: 11px;
+  color: #9799af;
+}
+dialog {
+  background: #151621;
+  color: white;
+  border: 1px solid #38394a;
+  border-radius: 18px;
+  text-align: center;
+  width: min(380px, 92%);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #06070bc9;
+}
+dialog canvas,
+dialog > svg {
+  width: 80%;
+}
+dialog h2 {
+  margin: 0;
+  font-family: monospace;
+}
+dialog code {
+  letter-spacing: 0.25em;
+  font-size: 19px;
+}
+.close {
+  position: absolute;
+  right: 3px;
+  top: 4px;
+}
+@media (max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .card {
+    font-size: 14px;
+    padding: 20px 0 14px;
+  }
+  .number {
+    top: 7px;
+    left: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

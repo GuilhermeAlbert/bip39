@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 const ears = [
   ['  x', '  xx', '  xxx', '  xoxx', '  xooox'],
   ['', '   xxxx', '  xoooox', '  xooox', '   xox'],
@@ -7,7 +8,7 @@ const ears = [
 const markings = ['    xxxoo', '   xxooxx', '   ooooxx', '   xxxxxo'];
 
 // The 11 index bits select ears, markings, eye shape, fur, cheeks and feet.
-export function Creature({ index: i }: { index: number }) {
+export function Creature({ index: i }: { index: number }): ReactNode {
   const hue = ((i >> 5) & 15) * 22.5;
   const colors: Record<string, string> = {
     x: 'hsl(' + hue + ' 78% 67%)',

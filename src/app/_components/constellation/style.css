@@ -1,0 +1,10 @@
+.sky {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+  background: radial-gradient(ellipse at center, #1b1c36, #090b14);
+  border-radius: 8px;
+}
+.sky > circle {
+  filter: drop-shadow(0 0 4px #bebfff);
+}
