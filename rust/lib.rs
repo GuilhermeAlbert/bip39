@@ -1,4 +1,6 @@
+pub mod encoding;
 pub mod graphics;
+pub mod phrase;
 pub mod wallet;
 
 use bip39::Mnemonic;
