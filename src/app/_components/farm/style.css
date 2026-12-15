@@ -1,0 +1,66 @@
+.farm {
+  margin: 12px 0 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #86c460;
+}
+.farm::before {
+  content: '';
+  display: block;
+  background: url('./hills.svg') center bottom / cover;
+  aspect-ratio: 1000/245;
+}
+.pasture {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px 0;
+  padding: 0 3% 32px;
+  background:
+    radial-gradient(ellipse at 20% 32%, #bce37e 2px, transparent 3px) 0 0/67px
+      42px,
+    radial-gradient(ellipse at 55% 23%, #70b64b 3px, transparent 4px) 0 0/51px
+      63px,
+    linear-gradient(#86c460, #9ed460);
+}
+.farm-animal {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  isolation: isolate;
+}
+.farm-animal::before {
+  content: '';
+  position: absolute;
+  bottom: 14px;
+  width: 67%;
+  height: 17%;
+  background: #32693c55;
+  border-radius: 50%;
+  z-index: -1;
+}
+.farm-animal:nth-child(even) {
+  transform: translateY(9%);
+}
+.farm-animal img {
+  width: 62%;
+  max-width: 98px;
+  filter: drop-shadow(0 2px 1px #25472733);
+}
+.farm-animal:nth-child(3n) img {
+  transform: scaleX(-1);
+}
+.farm-animal span {
+  border-radius: 20px;
+  padding: 2px 8px;
+  color: #fff;
+  background: #284633;
+  font: 600 12px/16px monospace;
+}
+@media (max-width: 640px) {
+  .pasture {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .farm::before {
+    aspect-ratio: 3.1;
+  }
+}

@@ -50,6 +50,25 @@ export function About(): ReactNode {
       <a href="https://bips.dev/84/" target="_blank" rel="noreferrer">
         BIP84 derivation paths ↗
       </a>
+      <p>
+        Animal artwork by{' '}
+        <a
+          href="https://github.com/jdecked/twemoji"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Twemoji
+        </a>{' '}
+        (Twitter and contributors), licensed under{' '}
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          CC BY 4.0
+        </a>
+        .
+      </p>
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Binary, ChevronDown, Sparkles } from 'lucide-react';
+import { House, Binary, ChevronDown, Sparkles } from 'lucide-react';
 import type { Phrase } from '@/engine/bip39/phrase';
+import { Farm } from '../farm';
 import { Constellation } from '../constellation';
 
 export function PhraseDetails({
@@ -14,8 +15,21 @@ export function PhraseDetails({
 
   return (
     <>
-      {!animals && (
-        <details open>
+      {animals ? (
+        <details open key="farm">
+          <summary>
+            <House />
+            Farm <small>{phrase.words.length} animals</small>
+            <ChevronDown />
+          </summary>
+          <p>
+            Each number marks a word position. Keep the full animal codes to
+            restore the phrase.
+          </p>
+          <Farm words={phrase.words} />
+        </details>
+      ) : (
+        <details open key="sky">
           <summary>
             <Sparkles /> Constellation <small>2,048 stars</small>
             <ChevronDown />

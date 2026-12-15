@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 245">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#82d5fa"/><stop offset="1" stop-color="#ffefbf"/>
+    </linearGradient>
+    <g id="tree">
+      <path d="M0 0v-70" stroke="#926045" stroke-width="12"/>
+      <path d="M0-13C-48-13-33-100 0-108C32-101 49-13 0-13" fill="#348b62"/>
+      <ellipse cx="-9" cy="-63" rx="16" ry="34" fill="#68b653"/>
+    </g>
+    <path id="cloud" fill="#fffcee" d="M0 0a14 14 0 0 1 23-12a24 24 0 0 1 47-2a16 16 0 0 1 27 14Z"/>
+    <pattern id="fence" width="64" height="52" patternUnits="userSpaceOnUse">
+      <path stroke="#cd925b" stroke-width="9" d="M0 17H64M0 36H64"/>
+      <path stroke="#ffdc94" stroke-width="4" d="M0 14H64M0 33H64"/>
+      <path fill="#b3714c" d="M10 49V8L17 1L24 8V49Z"/><path fill="#ffda97" d="M10 48V8L15 3L20 8V48Z"/>
+    </pattern>
+    <g id="blade"><path d="M0 0V-65H15L6-16H0" fill="#fffadd" stroke="#936248" stroke-width="3"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v245H0z"/>
+  <circle fill="#fff9c2" opacity=".4" cx="636" cy="78" r="58"/>
+  <circle fill="#ffe687" cx="636" cy="78" r="43"/>
+  <use href="#cloud" x="42" y="52"/><use href="#cloud" x="417" y="80"/><use href="#cloud" x="873" y="42"/>
+  <path fill="#78b99a" d="M0 134Q120 55 318 150Q465 64 642 146Q832 37 1000 125V245H0Z"/>
+  <path fill="#a5cd69" d="M0 118Q205 207 519 137Q727 89 1000 180V245H0Z"/>
+  <path fill="#efcb6b" d="M291 186Q482 109 751 165L694 208H291Z"/>
+  <path d="M410 174L496 144M483 175L536 143M558 170L585 143M636 175L632 146" fill="none" stroke="#e4af57" stroke-width="8"/>
+  <use href="#tree" x="93" y="189"/><use href="#tree" x="145" y="199"/><use href="#tree" x="929" y="185"/>
+  <path fill="#c64c39" d="M185 193V118L241 63H349L395 124V193Z"/>
+  <path fill="#e96646" d="M185 193V118L241 63L297 118V193Z"/>
+  <path fill="#42435d" d="M235 56H353L407 122H296Z"/>
+  <path fill="none" stroke="#fff0c9" stroke-width="9" d="M174 124L241 60L307 124M188 121V191M294 121V191"/>
+  <path fill="#753d42" stroke="#fff0c9" stroke-width="6" d="M210 191V133H271V191ZM210 133L271 191M210 191L271 133"/>
+  <path fill="#444459" stroke="#ffebbb" stroke-width="5" d="M230 91H252V113H230ZM321 136H347V160H321ZM360 136H386V160H360Z"/>
+  <path fill="#fff0c8" d="M768 185L782 92H818L832 185Z"/><path fill="#bb5446" d="M773 102L800 65L827 102Z"/>
+  <g transform="translate(800 100) rotate(33)">
+    <use href="#blade"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+    <circle r="9" fill="#75443f"/>
+  </g>
+  <path fill="#86c460" d="M0 177Q320 217 664 181Q855 154 1000 181V245H0Z"/>
+  <path fill="url(#fence)" d="M0 156H1000V208H0Z" transform="translate(0 13)"/>
+</svg>

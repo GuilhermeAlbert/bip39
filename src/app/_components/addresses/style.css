@@ -34,7 +34,7 @@
   margin-left: auto;
 }
 .addresses details a,
-.about a {
+.about > a {
   color: var(--accent);
   margin-bottom: 18px;
 }
@@ -92,4 +92,8 @@
   display: block;
   border-radius: 6px;
   margin: 6px 0;
+}
+.about p a {
+  display: inline;
+  color: var(--accent);
 }
