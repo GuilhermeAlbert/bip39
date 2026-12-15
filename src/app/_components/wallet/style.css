@@ -24,35 +24,9 @@ li::marker {
   color: #9293ac;
   font-size: 12px;
 }
-.address {
-  display: grid;
-  grid-template-columns: 150px 170px 1fr;
-  gap: 8px;
-  padding: 14px 0;
-  border-top: 1px solid #2a2b35;
-  font-size: 14px;
-  align-items: center;
-}
-.address samp {
-  overflow-wrap: anywhere;
-  color: #cacadd;
-  user-select: all;
-}
-.address samp:nth-child(2) {
-  color: #aaa9bf;
-}
 @media (max-width: 960px) {
   ol {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .address {
-    grid-template-columns: auto 1fr;
-  }
-  .address samp:last-child {
-    grid-column: 1/-1;
-  }
-  .address samp:nth-child(2) {
-    text-align: right;
   }
 }
 @media (max-width: 620px) {
@@ -62,9 +36,6 @@ li::marker {
   }
   .words {
     padding: 10px;
-  }
-  .address samp {
-    font-size: 12px;
   }
 }
 @media (max-width: 390px) {

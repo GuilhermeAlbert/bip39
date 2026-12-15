@@ -229,3 +229,35 @@ details p,
     transform: none !important;
   }
 }
+.menu {
+  margin-top: 26px;
+  width: fit-content;
+}
+.menu button {
+  height: 38px;
+}
+.menu + h1,
+.menu + section h1,
+.menu + article h1 {
+  margin-top: 28px;
+}
+.restore p,
+.about p {
+  max-width: 75ch;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.restore textarea {
+  min-height: 140px;
+}
+@media (max-width: 620px) {
+  .menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .menu button {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}

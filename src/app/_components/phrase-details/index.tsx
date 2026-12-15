@@ -13,7 +13,7 @@ export function PhraseDetails({
   return (
     <>
       {!creatures && (
-        <details>
+        <details open>
           <summary>
             <Sparkles /> Constellation <small>2,048 stars</small>
             <ChevronDown />
