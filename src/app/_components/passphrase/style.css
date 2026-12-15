@@ -1,0 +1,40 @@
+.passphrase {
+  min-width: 0;
+}
+
+.passphrase label {
+  display: block;
+  font-size: 14px;
+  background: none;
+  border: none;
+  margin-bottom: 8px;
+}
+
+.passphrase span {
+  color: var(--muted);
+}
+
+.passphrase > div {
+  position: relative;
+}
+
+.passphrase input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: #090a10;
+  border: 1px solid #383a48;
+  border-radius: 8px;
+  padding: 0 48px 0 12px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.passphrase button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 44px;
+  padding: 0 14px;
+  color: var(--accent);
+}
