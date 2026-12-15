@@ -20,7 +20,7 @@ Open **Addresses** and select Native SegWit (BIP84). Compare the first receiving
 
 ## How the cards work
 
-Each word has a fixed position in the [English word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt), from 0 to 2047. Universe uses that index to draw a planet and place a star. Animals uses five bits for one of 32 species and six bits for a number from 01 to 64. The farm shows the animals in sequence. You need the full codes, including the numbers, for recovery.
+Each word has a fixed position in the [English word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt), from 0 to 2047. Universe uses that index to draw a planet and place a star. Animals uses five bits for one of 32 species and six bits for a number from 01 to 64. The phrase entropy determines where each animal stands. Position labels show word order. Select a card to see the full code. You need the full codes, including the numbers, for recovery.
 
 For example, `about` is word 3 when counting from zero. Its binary representation is `00000000011`. The planet is labeled `U-0003` and the animal is labeled `worm-01`. Older `C-0003` codes still work.
 

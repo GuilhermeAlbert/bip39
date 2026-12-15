@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { codeFor } from '@/engine/bip39/visual';
 import { Planet } from '../planet';
+import { animalFor } from '@/engine/bip39/animals';
 import { Animal } from '../animal';
 
 export function VisualGrid({
@@ -38,7 +39,7 @@ export function VisualGrid({
             <span className="number">{String(i + 1).padStart(2, '0')}</span>
             {animals ? <Animal index={index} /> : <Planet index={index} />}
             <span className={animals ? 'animal-name' : undefined}>
-              {codeFor(index, animals)}
+              {animals ? animalFor(index).animal : codeFor(index, false)}
             </span>
           </button>
         ))}

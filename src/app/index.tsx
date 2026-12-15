@@ -121,8 +121,10 @@ export function App({
                 </div>
               </div>
               <p className="notice">
-                The illustrations and codes are reversible. They offer no
-                encryption. Keep them private.
+                {animals
+                  ? 'Select an animal to see its full recovery code. Names alone cannot restore a phrase.'
+                  : 'Select a planet to inspect its word and bits.'}{' '}
+                Keep the codes private.
               </p>
               <VisualGrid key={entropy} phrase={phrase} animals={animals} />
               <PhraseDetails phrase={phrase} animals={animals} />

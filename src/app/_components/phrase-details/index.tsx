@@ -23,10 +23,10 @@ export function PhraseDetails({
             <ChevronDown />
           </summary>
           <p>
-            Each number marks a word position. Keep the full animal codes to
-            restore the phrase.
+            The same phrase recreates this farm. Numbers show word order. Keep
+            the scene private.
           </p>
-          <Farm words={phrase.words} />
+          <Farm words={phrase.words} entropy={entropy} />
         </details>
       ) : (
         <details open key="sky">
