@@ -1,17 +1,22 @@
 # BIP39
 
-Generate an English BIP39 phrase, inspect its bits and compare four Bitcoin receiving addresses derived from the same words.
+Generate an English BIP39 phrase and derive Bitcoin mainnet receiving addresses for four account types.
 
-**Use this project for experiments only.** It generates valid recovery phrases. Never send funds to the addresses shown here or enter codes from a funded wallet. Anyone with the ordered codes can recover the words without a password.
+**Keep the words and visual codes private.** Either can give full access to the wallet. This hosted app has not been independently audited. For savings, create your wallet in a trusted wallet app or hardware device. Never enter codes from a funded wallet here.
 
-## Try it
+## Explore
 
-1. Choose 12, 15, 18, 21 or 24 words. Changing the length generates a new phrase.
-2. Switch between **Universe** and **Creatures**. The words and addresses stay the same.
-3. Select a card to see its word, zero-based index and 11 bits. The last card highlights the checksum.
-4. Open **Restore from codes** and select **Use current codes**. Select **Generate**, then **Restore words**. The original phrase and addresses return.
+Choose 12, 15, 18, 21 or 24 words. Switching between Universe and Creatures keeps the same phrase. Select a card to see its word, index and 11 bits. Universe opens the constellation by default.
 
-The app runs in your browser. It does not store phrases, query balances or send addresses to a blockchain service. Reloading the page generates a fresh phrase.
+**Restore from codes** accepts a complete series of U or C codes. The browser keeps the phrase in memory. Reloading generates a new one. There is no backup, balance lookup or transaction signing.
+
+## BlueWallet
+
+Open **Addresses** and select Native SegWit (BIP84). Compare the first receiving address at index 0 with the corresponding address in BlueWallet.
+
+- **One address:** each Address QR contains only the receiving address shown next to it.
+- **Watch only:** scan the account QR under [Import wallet](https://bluewallet.io/watch-only/). The zpub reveals all account addresses and history but cannot sign transactions.
+- **Full access:** [import the recovery words](https://bluewallet.io/docs/import-wallet/) in order, without numbers or an extra passphrase. No QR contains recovery words.
 
 ## How the cards work
 
@@ -23,9 +28,9 @@ Recovery reads the printed codes in order, including duplicates. It checks the B
 
 ## Bitcoin addresses
 
-The explorer derives the first external address of account zero on Bitcoin mainnet, using an empty BIP39 passphrase.
+The explorer derives external addresses in groups of five from account zero on Bitcoin mainnet, using an empty BIP39 passphrase.
 
-| Address type | Derivation path |
+| Address type | First receiving path |
 | --- | --- |
 | [Legacy](https://bips.dev/44/) | `m/44'/0'/0'/0/0` |
 | [Nested SegWit](https://bips.dev/49/) | `m/49'/0'/0'/0/0` |
