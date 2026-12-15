@@ -13,8 +13,8 @@ export function About(): ReactNode {
       <p>
         The words give full access. The visual codes contain the same
         information. Each of the 2,048 words has an 11-bit index. Universe and
-        Creatures display that index in different ways. The checksum catches
-        some mistakes but cannot prove that a phrase is yours.
+        Animals display that index in different ways. The checksum catches some
+        mistakes but cannot prove that a phrase is yours.
       </p>
       <h2>Which QR should I scan?</h2>
       <p>

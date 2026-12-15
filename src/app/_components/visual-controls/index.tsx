@@ -5,11 +5,11 @@ import type { Phrase } from '@/engine/bip39/phrase';
 
 export function VisualControls({
   phrase,
-  creatures,
+  animals,
   onRestore,
 }: {
   phrase: Phrase;
-  creatures: boolean;
+  animals: boolean;
   onRestore: (result: ReturnType<typeof readCodes>) => void;
 }): ReactNode {
   const [error, setError] = useState(false);
@@ -21,8 +21,8 @@ export function VisualControls({
       <h1>Restore from codes</h1>
       <p>
         Enter the codes in order, separated by spaces. Use one set, either
-        Universe (U) or Creatures (C). Anyone with these codes can read the
-        words.
+        Universe (U-0000), Animals (fox-01) or legacy C codes. Anyone with these
+        codes can read the words.
       </p>
       <textarea
         ref={field}
@@ -39,7 +39,7 @@ export function VisualControls({
             if (!field.current) return;
 
             field.current.value = phrase.words
-              .map((w) => codeFor(w.index, creatures))
+              .map((w) => codeFor(w.index, animals))
               .join(' ');
             setError(false);
           }}

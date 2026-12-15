@@ -15,7 +15,7 @@ test('both visual alphabets preserve all word counts and repeated words', () => 
 
       const result = readCodes(codes.join(' '));
 
-      assert.equal(result.creatures, mode);
+      assert.equal(result.animals, mode);
       assert.equal(result.phrase.words.map((w) => w.word).join(' '), original);
     }
   }
@@ -23,4 +23,10 @@ test('both visual alphabets preserve all word counts and repeated words', () => 
 test('rejects wrong length, mixed modes, range errors and invalid checksum', () => {
   for (const end of ['', 'C-0003', 'U-2048', 'U-0000', 'U-NaN'])
     assert.throws(() => readCodes('U-0000 '.repeat(11) + end));
+});
+
+test('legacy creature codes still restore the same words as animal names', () => {
+  const old = readCodes('C-0000 '.repeat(11) + 'C-0003');
+
+  assert.deepEqual(readCodes('fox-01 '.repeat(11) + 'worm-01'), old);
 });

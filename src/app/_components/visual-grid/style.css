@@ -111,3 +111,7 @@ dialog code {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+.animal-name {
+  font-size: clamp(11px, 1.3vw, 15px);
+  letter-spacing: -0.03em;
+}

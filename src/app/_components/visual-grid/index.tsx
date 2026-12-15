@@ -4,14 +4,14 @@ import { X } from 'lucide-react';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { codeFor } from '@/engine/bip39/visual';
 import { Planet } from '../planet';
-import { Creature } from '../creature';
+import { Animal } from '../animal';
 
 export function VisualGrid({
   phrase,
-  creatures,
+  animals,
 }: {
   phrase: Phrase;
-  creatures: boolean;
+  animals: boolean;
 }): ReactNode {
   const { words, checksum } = phrase;
 
@@ -36,8 +36,10 @@ export function VisualGrid({
             }}
           >
             <span className="number">{String(i + 1).padStart(2, '0')}</span>
-            {creatures ? <Creature index={index} /> : <Planet index={index} />}
-            <span>{codeFor(index, creatures)}</span>
+            {animals ? <Animal index={index} /> : <Planet index={index} />}
+            <span className={animals ? 'animal-name' : undefined}>
+              {codeFor(index, animals)}
+            </span>
           </button>
         ))}
       </div>
@@ -49,12 +51,13 @@ export function VisualGrid({
         >
           <X />
         </button>
-        {creatures ? (
-          <Creature index={current.index} />
+        {animals ? (
+          <Animal index={current.index} />
         ) : (
           <Planet index={current.index} />
         )}
         <h2>{current.word}</h2>
+        {animals && <p>{codeFor(current.index, true)}</p>}
         <p>
           Word {selected + 1} of {words.length} · Index {current.index} of
           0–2047

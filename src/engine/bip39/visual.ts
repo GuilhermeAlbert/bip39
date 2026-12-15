@@ -1,3 +1,4 @@
+import { animalFor, animalIndex } from './animals.ts';
 import { mnemonicToEntropy } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
 import { parsePhrase, wordCounts } from './phrase.ts';
@@ -22,6 +23,10 @@ export function readCodes(text: string) {
     .toUpperCase()
     .split(/[\s,]+/);
 
+  if (!/^[UC]-/.test(codes[0] ?? '')) {
+    return { phrase: restore(codes.map(animalIndex)), animals: true };
+  }
+
   const prefix = codes[0]?.[0];
 
   if (codes.some((code) => !/^[UC]-\d{4}$/.test(code) || code[0] !== prefix))
@@ -29,10 +34,12 @@ export function readCodes(text: string) {
 
   return {
     phrase: restore(codes.map((code) => Number(code.slice(2)))),
-    creatures: prefix === 'C',
+    animals: prefix === 'C',
   };
 }
 
-export function codeFor(index: number, creatures: boolean) {
-  return (creatures ? 'C-' : 'U-') + String(index).padStart(4, '0');
+export function codeFor(index: number, animals: boolean) {
+  return animals
+    ? animalFor(index).code
+    : 'U-' + String(index).padStart(4, '0');
 }

@@ -30,7 +30,7 @@ export function App({
 
   const [phrase, setPhrase] = useState(() => generate(12));
 
-  const [creatures, setCreatures] = useState(false);
+  const [animals, setAnimals] = useState(false);
 
   const { words, entropy } = phrase;
 
@@ -58,13 +58,13 @@ export function App({
         {section === 'Restore from codes' && (
           <VisualControls
             phrase={phrase}
-            creatures={creatures}
-            onRestore={({ phrase, creatures }) => {
+            animals={animals}
+            onRestore={({ phrase, animals }) => {
               if (phrase.entropy !== entropy && !confirmReplacement()) return;
 
               setPhrase(phrase);
               open('Explore');
-              setCreatures(creatures);
+              setAnimals(animals);
               window.scrollTo(0, 0);
             }}
           />
@@ -107,16 +107,16 @@ export function App({
                 <h2>Visual encoding</h2>
                 <div className="tabs">
                   <button
-                    aria-pressed={!creatures}
-                    onClick={() => setCreatures(false)}
+                    aria-pressed={!animals}
+                    onClick={() => setAnimals(false)}
                   >
                     <Orbit /> Universe
                   </button>
                   <button
-                    aria-pressed={creatures}
-                    onClick={() => setCreatures(true)}
+                    aria-pressed={animals}
+                    onClick={() => setAnimals(true)}
                   >
-                    <PawPrint /> Creatures
+                    <PawPrint /> Animals
                   </button>
                 </div>
               </div>
@@ -124,8 +124,8 @@ export function App({
                 The illustrations and codes are reversible. They offer no
                 encryption. Keep them private.
               </p>
-              <VisualGrid key={entropy} phrase={phrase} creatures={creatures} />
-              <PhraseDetails phrase={phrase} creatures={creatures} />
+              <VisualGrid key={entropy} phrase={phrase} animals={animals} />
+              <PhraseDetails phrase={phrase} animals={animals} />
             </div>
           </>
         )}

@@ -5,16 +5,16 @@ import { Constellation } from '../constellation';
 
 export function PhraseDetails({
   phrase,
-  creatures,
+  animals,
 }: {
   phrase: Phrase;
-  creatures: boolean;
+  animals: boolean;
 }): ReactNode {
   const { entropy, checksum } = phrase;
 
   return (
     <>
-      {!creatures && (
+      {!animals && (
         <details open>
           <summary>
             <Sparkles /> Constellation <small>2,048 stars</small>
