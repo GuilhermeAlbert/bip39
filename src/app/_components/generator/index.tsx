@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { ChevronDown, Plus, RefreshCw } from '@/app/_components/icons';
-import { wordCounts } from '@/engine/bip39/phrase';
 import { Passphrase } from '../passphrase';
+
+const wordCounts = [12, 15, 18, 21, 24];
 
 export function Generator({
   hasWallet,

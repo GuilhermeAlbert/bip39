@@ -1,21 +1,17 @@
-import { useMemo, type ReactNode, type CSSProperties } from 'react';
-import type { AnimalCode } from '@/engine/bip39/animals';
-import { farmLayout } from '@/engine/farm/layout';
-import { images } from '../animal/images';
+import { type ReactNode, type CSSProperties } from 'react';
+import type { AnimalCode, Phrase } from '@/lib/engine';
+import images from '../animal/silhouettes.json';
 
 type LayoutStyle = CSSProperties & Record<`--${string}`, string>;
 
 export function Farm({
   animalCodes,
-  entropy,
+  layout,
 }: {
   animalCodes: AnimalCode[];
-  entropy: string;
+  layout: Phrase['farm'];
 }): ReactNode {
-  const { points, width, height, size } = useMemo(
-    () => farmLayout(entropy),
-    [entropy],
-  );
+  const { points, width, height, size } = layout;
 
   const field: LayoutStyle = {
     '--width': String(width),
@@ -29,7 +25,7 @@ export function Farm({
       aria-label="Animal positions derived from the phrase"
     >
       <div className="pasture" style={field}>
-        {animalCodes.map(({ animal }, position) => {
+        {animalCodes.map(({ animal, image }, position) => {
           const point = points[position];
 
           if (!point) return null;
@@ -42,7 +38,7 @@ export function Farm({
 
           return (
             <div className="farm-animal" key={position} style={location}>
-              <img src={images[animal]} alt={animal} />
+              <img src={images[image]?.src} alt={animal} />
               <span>{position + 1}</span>
             </div>
           );

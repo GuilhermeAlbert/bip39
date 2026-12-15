@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { ChevronDown, KeyRound } from '@/app/_components/icons';
-import { rootKey, seedHex, type Source } from '@/engine/bip39/addresses';
+import { walletKeys, type Source } from '@/lib/engine';
 
 function KeyValues({ source }: { source: Source }): ReactNode {
-  const seed = seedHex(source);
+  const { seed, xprv } = walletKeys(source);
 
   return (
     <>
@@ -18,7 +18,7 @@ function KeyValues({ source }: { source: Source }): ReactNode {
         </>
       )}
       <h3>BIP32 root key</h3>
-      <samp>{rootKey(seed ? { seed } : source)}</samp>
+      <samp>{xprv}</samp>
     </>
   );
 }

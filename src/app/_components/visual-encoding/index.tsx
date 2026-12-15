@@ -1,7 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { Orbit, PawPrint } from '@/app/_components/icons';
-import { animalsFor } from '@/engine/bip39/animals';
-import type { Phrase } from '@/engine/bip39/phrase';
+import type { Phrase } from '@/lib/engine';
 import { VisualGrid } from '../visual-grid';
 import { PhraseDetails } from '../phrase-details';
 
@@ -16,7 +15,7 @@ export function VisualEncoding({
   animals: boolean;
   onChange: (animals: boolean) => void;
 }): ReactNode {
-  const animalCodes = animals ? animalsFor(phrase.words) : null;
+  const animalCodes = animals ? phrase.animals : null;
 
   return (
     <section aria-labelledby="visual-encoding">
@@ -35,7 +34,7 @@ export function VisualEncoding({
       </div>
       <p className="notice">
         {animals
-          ? 'Select an animal to see its full recovery code. Names alone cannot restore a phrase.'
+          ? 'Select an animal for its recovery code. When a word repeats, its code points to the first occurrence with a suffix like ~01.'
           : 'Select a planet to inspect its word and bits.'}{' '}
         Keep the codes private.
       </p>

@@ -1,8 +1,6 @@
 import { useState, useRef, type ReactNode } from 'react';
 import { X } from '@/app/_components/icons';
-import type { AnimalCode } from '@/engine/bip39/animals';
-import type { Phrase } from '@/engine/bip39/phrase';
-import { universeCode } from '@/engine/bip39/visual';
+import type { AnimalCode, Phrase } from '@/lib/engine';
 import { Planet } from '../planet';
 import { Animal } from '../animal';
 
@@ -28,7 +26,7 @@ export function VisualGrid({
   return (
     <>
       <div className="grid">
-        {words.map(({ index }, i) => {
+        {words.map(({ index, universe }, i) => {
           const entry = animalCodes?.[i];
 
           return (
@@ -43,7 +41,7 @@ export function VisualGrid({
               <span className="number">{String(i + 1).padStart(2, '0')}</span>
               {entry ? <Animal {...entry} /> : <Planet index={index} />}
               <span className={entry ? 'animal-name' : undefined}>
-                {entry?.animal ?? universeCode(index)}
+                {entry?.animal.replace(' ', '\n') ?? universe}
               </span>
             </button>
           );

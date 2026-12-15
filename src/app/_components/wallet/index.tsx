@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Eye, EyeOff } from '@/app/_components/icons';
-import type { Phrase } from '@/engine/bip39/phrase';
+import type { Phrase } from '@/lib/engine';
 
 export function Wallet({ phrase }: { phrase: Phrase }): ReactNode {
   const [visible, show] = useState(true);

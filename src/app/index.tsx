@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Info } from '@/app/_components/icons';
-import type { Phrase } from '@/engine/bip39/phrase';
-import type { Session } from '@/engine/bip39/restore';
+import { generate, type Session } from '@/lib/engine';
 import { SiteHeader } from './_components/site-header';
 import { Generator } from './_components/generator';
 import { KeyDetails } from './_components/key-details';
@@ -13,11 +12,7 @@ import { About } from './_components/about';
 
 const sections = ['Explore', 'Addresses', 'Restore', 'About'] as const;
 
-export function App({
-  generate,
-}: {
-  generate: (count: number) => Phrase;
-}): ReactNode {
+export function App(): ReactNode {
   const [section, open] = useState<(typeof sections)[number]>('Explore');
 
   const [session, setSession] = useState<Session | null>(null);

@@ -1,36 +1,75 @@
-import url from '../../target/wasm32-unknown-unknown/release/bip39_atlas.wasm?url';
-import { parsePhrase } from '@/engine/bip39/phrase';
+type Wasm = {
+  memory: WebAssembly.Memory;
+  prepare: (length: number) => number;
+  execute: () => number;
+  result_len: () => number;
+  clear_result: () => void;
+  pixels: () => number;
+  pixels_len: () => number;
+};
 
-export async function loadGenerator() {
-  const response = await fetch(url);
+let wasm: Wasm;
 
-  if (!response.ok) throw Error('Could not load WebAssembly');
+const encoder = new TextEncoder();
+const decoder = new TextDecoder('utf-8', { fatal: true });
 
-  const bytes = await response.arrayBuffer();
-
+export async function initWasm(bytes: BufferSource) {
   const { instance } = await WebAssembly.instantiate(bytes, {
     browser: {
-      random_u32: () =>
-        new DataView(
-          crypto.getRandomValues(new Uint8Array(4)).buffer,
-        ).getUint32(0),
+      random_u32: () => crypto.getRandomValues(new Uint32Array(1))[0],
     },
   });
 
-  const { generate, result_len, memory } = instance.exports;
+  const { exports } = instance;
+
+  const methods = [
+    'prepare',
+    'execute',
+    'result_len',
+    'clear_result',
+    'pixels',
+    'pixels_len',
+  ];
 
   if (
-    typeof generate !== 'function' ||
-    typeof result_len !== 'function' ||
-    !(memory instanceof WebAssembly.Memory)
+    !(exports.memory instanceof WebAssembly.Memory) ||
+    methods.some((name) => typeof exports[name] !== 'function')
   )
-    throw Error('Invalid generator module');
+    throw Error('Invalid WebAssembly module');
 
-  return (count: number) => {
-    const start = generate(count);
+  wasm = exports as Wasm;
+}
 
-    const output = new Uint8Array(memory.buffer, start, result_len());
+export function request<T>(operation: string, input: unknown): T {
+  const payload = encoder.encode(JSON.stringify({ operation, input }));
 
-    return parsePhrase(new TextDecoder().decode(output));
-  };
+  try {
+    const start = wasm.prepare(payload.length);
+
+    new Uint8Array(wasm.memory.buffer, start, payload.length).set(payload);
+
+    // Execution may grow memory and detach any previously created views.
+    const result = wasm.execute();
+
+    const bytes = new Uint8Array(wasm.memory.buffer, result, wasm.result_len());
+
+    const value = JSON.parse(decoder.decode(bytes));
+
+    if (value?.error) throw Error(value.error);
+
+    return value;
+  } finally {
+    payload.fill(0);
+    wasm.clear_result();
+  }
+}
+
+export function readPixels() {
+  const pixels = new Uint8ClampedArray(
+    wasm.memory.buffer,
+    wasm.pixels(),
+    wasm.pixels_len(),
+  );
+
+  return pixels.slice();
 }

@@ -1,16 +1,15 @@
 import { useState, type ReactNode } from 'react';
-import type { Phrase } from '@/engine/bip39/phrase';
 import {
   readRecovery,
+  type Phrase,
   type RestoreMode,
   type Session,
-} from '@/engine/bip39/restore';
-import { codesFor } from '@/engine/bip39/visual';
+} from '@/lib/engine';
 import { Passphrase } from '../passphrase';
 
 const hints: Record<RestoreMode, string> = {
   Codes:
-    'Paste the full codes in order, including every digit. Use Universe, Animals or legacy C codes.',
+    'Paste full codes in order, including any ~01 suffixes. Older Animals and C codes still work.',
   Words:
     'Enter your English BIP39 words in order, separated by spaces or commas.',
   Seed: 'Enter a BIP39 seed as 128 hexadecimal characters.',
@@ -82,7 +81,11 @@ function RestorePanel({
         {mode === 'Codes' && phrase && (
           <button
             onClick={() => {
-              setValue(codesFor(phrase.words, animals).join(' '));
+              const codes = animals
+                ? phrase.animals.map(({ code }) => code)
+                : phrase.words.map(({ universe }) => universe);
+
+              setValue(codes.join(' '));
               setPassphrase(currentPassphrase);
               setError('');
             }}

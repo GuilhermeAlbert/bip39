@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { House, Binary, ChevronDown, Sparkles } from '@/app/_components/icons';
-import type { AnimalCode } from '@/engine/bip39/animals';
-import type { Phrase } from '@/engine/bip39/phrase';
+import type { AnimalCode, Phrase } from '@/lib/engine';
 import { Farm } from '../farm';
 import { Constellation } from '../constellation';
 
@@ -27,7 +26,7 @@ export function PhraseDetails({
             The same phrase recreates this farm. Numbers show word order. Keep
             the scene private.
           </p>
-          <Farm animalCodes={animalCodes} entropy={entropy} />
+          <Farm animalCodes={animalCodes} layout={phrase.farm} />
         </details>
       ) : (
         <details open key="sky">

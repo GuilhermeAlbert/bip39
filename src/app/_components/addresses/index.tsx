@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo, useState } from 'react';
 import { Check, ChevronDown, Copy, QrCode } from '@/app/_components/icons';
-import { QRCodeSVG } from 'qrcode.react';
-import { accountFor, standards, type Source } from '@/engine/bip39/addresses';
+import { QRCodeSVG } from '../qr-code';
+import { accountFor, type Source } from '@/lib/engine';
 
 function CopyValue({
   value,
@@ -77,6 +77,13 @@ function QrDetails({
   );
 }
 
+const standards = [
+  { purpose: 44, name: 'Legacy' },
+  { purpose: 49, name: 'Nested SegWit' },
+  { purpose: 84, name: 'Native SegWit' },
+  { purpose: 86, name: 'Taproot' },
+] as const;
+
 const pageSize = 5;
 
 export function Addresses({ source }: { source: Source }): ReactNode {
@@ -87,16 +94,8 @@ export function Addresses({ source }: { source: Source }): ReactNode {
   const standard = standards.find((s) => s.purpose === purpose) ?? standards[2];
 
   const account = useMemo(
-    () => accountFor(source, standard),
-    [standard, source],
-  );
-
-  const rows = useMemo(
-    () =>
-      Array.from({ length: pageSize }, (_, n) =>
-        account.receivingAddress(start + n),
-      ),
-    [account, start],
+    () => accountFor(source, standard.purpose, start, pageSize),
+    [source, standard, start],
   );
 
   return (
@@ -143,7 +142,7 @@ export function Addresses({ source }: { source: Source }): ReactNode {
         </div>
       </div>
       <div className="address-list">
-        {rows.map(({ path, address }) => (
+        {account.rows.map(({ path, address }) => (
           <div className="address" key={path}>
             <samp>{path}</samp>
             <samp>{address}</samp>
@@ -151,7 +150,6 @@ export function Addresses({ source }: { source: Source }): ReactNode {
             <QrDetails className="address-qr" title="Address QR">
               <QRCodeSVG
                 value={address}
-                marginSize={4}
                 size={180}
                 title={'Receiving address ' + path}
               />
@@ -171,7 +169,6 @@ export function Addresses({ source }: { source: Source }): ReactNode {
             <QRCodeSVG
               value={account.zpub}
               size={192}
-              marginSize={4}
               title="Native SegWit public account key"
             />
             <div>
