@@ -41,7 +41,9 @@ test('words and all three code formats restore the same phrase and exact passphr
 });
 
 test('seed and root imports do not reuse a mnemonic or passphrase', () => {
-  const seed = seedHex({ mnemonic, passphrase })!;
+  const seed = seedHex({ mnemonic, passphrase });
+
+  assert.ok(seed);
 
   const xprv = rootKey({ seed });
 

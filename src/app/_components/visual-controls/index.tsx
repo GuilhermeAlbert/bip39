@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Phrase } from '@/engine/bip39/phrase';
 import {
   readRecovery,
@@ -7,8 +7,6 @@ import {
 } from '@/engine/bip39/restore';
 import { codeFor } from '@/engine/bip39/visual';
 import { Passphrase } from '../passphrase';
-
-export type { Session };
 
 const hints: Record<RestoreMode, string> = {
   Codes:
@@ -32,7 +30,7 @@ function RestorePanel({
   animals,
   currentPassphrase,
   onRestore,
-}: RestoreProps & { mode: RestoreMode }) {
+}: RestoreProps & { mode: RestoreMode }): ReactNode {
   const [value, setValue] = useState('');
 
   const [passphrase, setPassphrase] = useState('');
@@ -104,7 +102,7 @@ function RestorePanel({
   );
 }
 
-export function VisualControls(props: RestoreProps) {
+export function VisualControls(props: RestoreProps): ReactNode {
   const [mode, setMode] = useState<RestoreMode>('Codes');
 
   return (

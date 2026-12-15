@@ -1,24 +1,17 @@
-import { useState, type ReactNode } from 'react';
-import { Orbit, PawPrint, RefreshCw, ChevronDown, Info } from 'lucide-react';
-import { wordCounts, type Phrase } from '@/engine/bip39/phrase';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Info } from 'lucide-react';
+import type { Phrase } from '@/engine/bip39/phrase';
+import type { Session } from '@/engine/bip39/restore';
 import { SiteHeader } from './_components/site-header';
-import { PhraseDetails } from './_components/phrase-details';
-import { VisualGrid } from './_components/visual-grid';
-import {
-  VisualControls,
-  KeyDetails,
-  type Session,
-} from './_components/visual-controls';
+import { Generator } from './_components/generator';
+import { KeyDetails } from './_components/key-details';
+import { VisualEncoding } from './_components/visual-encoding';
+import { VisualControls } from './_components/visual-controls';
 import { Wallet } from './_components/wallet';
 import { Addresses } from './_components/addresses';
 import { About } from './_components/about';
 
 const sections = ['Explore', 'Addresses', 'Restore', 'About'] as const;
-
-const confirmReplacement = () =>
-  window.confirm(
-    'Replace the active wallet? Save your current recovery information first.',
-  );
 
 export function App({
   generate,
@@ -27,39 +20,72 @@ export function App({
 }): ReactNode {
   const [section, open] = useState<(typeof sections)[number]>('Explore');
 
-  const [session, setSession] = useState<Session>(() => ({
-    phrase: generate(12),
-    passphrase: '',
-  }));
+  const [session, setSession] = useState<Session | null>(null);
 
-  const { phrase } = session;
-
-  const source = session.phrase
-    ? {
-        mnemonic: session.phrase.words.map((w) => w.word).join(' '),
-        passphrase: session.passphrase,
-      }
-    : session.source;
+  const [revision, setRevision] = useState(0);
 
   const [animals, setAnimals] = useState(false);
 
-  const words = phrase?.words ?? [];
+  const [generationError, setGenerationError] = useState(false);
 
-  const entropy = phrase?.entropy;
+  const encoding = useRef<HTMLElement>(null);
 
-  const keys = (
-    <KeyDetails
-      key={entropy}
-      source={source}
-      change={(passphrase) => {
-        if (phrase) setSession({ phrase, passphrase });
-      }}
-    />
-  );
+  const phrase = session?.phrase ?? null;
 
-  function renew(n: number) {
-    if (confirmReplacement())
-      setSession({ phrase: generate(n), passphrase: '' });
+  const passphrase = session?.phrase ? session.passphrase : '';
+
+  const source = session?.phrase
+    ? {
+        mnemonic: session.phrase.words.map((w) => w.word).join(' '),
+        passphrase,
+      }
+    : session?.source;
+
+  useEffect(() => {
+    if (!revision) return;
+
+    if (!encoding.current) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    encoding.current.focus({ preventScroll: true });
+    encoding.current.scrollIntoView({
+      behavior: reduced ? 'instant' : 'smooth',
+    });
+  }, [revision]);
+
+  function canReplace() {
+    return (
+      !session ||
+      window.confirm(
+        'Replace the active wallet? Save your current recovery information first.',
+      )
+    );
+  }
+
+  function activate(next: Session, showAnimals: boolean) {
+    setGenerationError(false);
+    setSession(next);
+    setRevision((current) => current + 1);
+    setAnimals(showAnimals);
+    open(next.phrase ? 'Explore' : 'Addresses');
+  }
+
+  function createWallet(count: number, password: string) {
+    if (!canReplace()) return false;
+
+    try {
+      activate({ phrase: generate(count), passphrase: password }, animals);
+      return true;
+    } catch {
+      setGenerationError(true);
+      return false;
+    }
   }
 
   return (
@@ -77,101 +103,91 @@ export function App({
             </button>
           ))}
         </nav>
-        {section === 'Addresses' && <Addresses source={source} />}
+
+        {section === 'Addresses' &&
+          (source ? (
+            <Addresses source={source} />
+          ) : (
+            <section>
+              <h1>Receiving addresses</h1>
+              <p>
+                Generate a phrase or restore a wallet to see its Bitcoin
+                addresses.
+              </p>
+              <div className="empty-actions">
+                <button className="primary" onClick={() => open('Explore')}>
+                  Create phrase
+                </button>
+                <button onClick={() => open('Restore')}>Restore wallet</button>
+              </div>
+            </section>
+          ))}
         {section === 'About' && <About />}
         {section === 'Restore' && (
           <VisualControls
             phrase={phrase}
+            currentPassphrase={passphrase}
             animals={animals}
-            onRestore={(next, animals) => {
-              if (!confirmReplacement()) return;
-
-              setSession(next);
-              open(next.phrase ? 'Explore' : 'Addresses');
-              setAnimals(animals);
-              window.scrollTo(0, 0);
+            onRestore={(next, showAnimals) => {
+              if (canReplace()) activate(next, showAnimals);
             }}
           />
         )}
-        {section === 'Explore' && !phrase && (
-          <section>
-            <h1>Imported {'seed' in source ? 'seed' : 'root key'}</h1>
-            <p>
-              Open Addresses to see this wallet. Restore from words or codes to
-              view a visual encoding.
-            </p>
-            {keys}
-            <button className="primary" onClick={() => renew(12)}>
-              Generate new phrase
-            </button>
-          </section>
-        )}
-        {section === 'Explore' && phrase && (
+        {section === 'Explore' && (
           <>
             <h1>Mnemonic explorer</h1>
             <p>
-              Generate a Bitcoin recovery phrase or select Addresses to see
-              receiving addresses. Keep the words and codes private. This hosted
-              generator has not been audited. For savings, create your wallet
-              directly in BlueWallet or on a hardware device.
+              Generate a Bitcoin recovery phrase in your browser. This site
+              hasn’t been audited. For real funds, use a trusted wallet.
             </p>
-            <div className="bar">
-              <h2>Recovery words</h2>
-              <div className="actions">
-                <label>
-                  <select
-                    aria-label="Phrase length"
-                    value={words.length}
-                    onChange={(e) => renew(Number(e.target.value))}
-                  >
-                    {wordCounts.map((n) => (
-                      <option key={n} value={n}>
-                        {n} words
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown />
-                </label>
-                <button className="primary" onClick={() => renew(words.length)}>
-                  <RefreshCw /> Generate
-                </button>
-              </div>
-            </div>
-
-            <div data-nosnippet="">
-              <Wallet key={entropy} phrase={phrase} />
-              {keys}
-              <div className="bar">
-                <h2>Visual encoding</h2>
-                <div className="tabs">
-                  <button
-                    aria-pressed={!animals}
-                    onClick={() => setAnimals(false)}
-                  >
-                    <Orbit /> Universe
-                  </button>
-                  <button
-                    aria-pressed={animals}
-                    onClick={() => setAnimals(true)}
-                  >
-                    <PawPrint /> Animals
-                  </button>
-                </div>
-              </div>
-              <p className="notice">
-                {animals
-                  ? 'Select an animal to see its full recovery code. Names alone cannot restore a phrase.'
-                  : 'Select a planet to inspect its word and bits.'}{' '}
-                Keep the codes private.
+            <Generator hasWallet={!!session} onGenerate={createWallet} />
+            {generationError && (
+              <p role="alert">
+                Could not generate a new phrase. Your wallet has not changed.
               </p>
-              <VisualGrid key={entropy} phrase={phrase} animals={animals} />
-              <PhraseDetails phrase={phrase} animals={animals} />
-            </div>
+            )}
+
+            {source && (
+              <div key={revision} data-nosnippet="">
+                <div className="bar">
+                  <h2>
+                    {phrase
+                      ? 'Recovery words'
+                      : 'seed' in source
+                        ? 'Imported seed'
+                        : 'Imported root key'}
+                  </h2>
+                </div>
+                {phrase ? (
+                  <>
+                    <p className="wallet-status">
+                      {phrase.words.length} words ·{' '}
+                      {passphrase ? 'Passphrase active' : 'No passphrase'}
+                    </p>
+                    <Wallet phrase={phrase} />
+                  </>
+                ) : (
+                  <p>
+                    Open Addresses to see this wallet. Only words or codes can
+                    recreate the visual encoding.
+                  </p>
+                )}
+                <KeyDetails source={source} />
+                {phrase && (
+                  <VisualEncoding
+                    ref={encoding}
+                    phrase={phrase}
+                    animals={animals}
+                    onChange={setAnimals}
+                  />
+                )}
+              </div>
+            )}
           </>
         )}
         <footer>
           <Info size={16} />
-          This tab keeps no backup. Reloading replaces the current phrase.
+          This tab keeps no backup. Reloading clears the wallet.
         </footer>
       </main>
     </>
