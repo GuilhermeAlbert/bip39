@@ -261,3 +261,17 @@ details p,
     font-size: 13px;
   }
 }
+
+.encoding {
+  scroll-margin-top: 24px;
+}
+
+.wallet-status {
+  margin: 0 0 14px;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}

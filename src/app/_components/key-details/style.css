@@ -1,0 +1,15 @@
+.keys summary svg:last-child {
+  margin-left: auto;
+}
+
+.keys h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.keys samp {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 8px 0 18px;
+  user-select: all;
+}
