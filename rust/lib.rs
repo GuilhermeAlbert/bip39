@@ -1,3 +1,4 @@
+pub mod graphics;
 pub mod wallet;
 
 use bip39::Mnemonic;
