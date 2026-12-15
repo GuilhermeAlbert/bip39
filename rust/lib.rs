@@ -1,3 +1,5 @@
+pub mod wallet;
+
 use bip39::Mnemonic;
 
 pub fn encode(entropy: &[u8]) -> String {
