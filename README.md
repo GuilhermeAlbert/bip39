@@ -2,27 +2,32 @@
 
 Generate an English BIP39 phrase and derive Bitcoin mainnet receiving addresses for four account types.
 
-**Keep the words and visual codes private.** Either can give full access to the wallet. This hosted app has not been independently audited. For savings, create your wallet in a trusted wallet app or hardware device. Never enter codes from a funded wallet here.
+**Keep your recovery details private.** This hosted app has not been independently audited. Never enter words, codes, a seed or a root key from a funded wallet here. For real funds, create your wallet directly in a trusted wallet app or on a hardware device.
 
 ## Explore
 
-Choose 12, 15, 18, 21 or 24 words. Switching between Universe and Animals keeps the same phrase. Select a card to see its word, index and 11 bits. Universe opens the constellation by default.
+Choose a phrase length (24 words by default, with 12, 15, 18 and 21 also available). Enter an optional BIP39 passphrase, then select **Generate**. Switch between Universe and Animals to see the same words in both formats.
 
-**Restore** accepts visual codes, English words, a 128-character hex seed or a master xprv. Only words and codes support a BIP39 passphrase and visual encoding. A seed or xprv gives full wallet access. Never enter funded wallet secrets here. The browser keeps the phrase in memory. Reloading generates a new one. There is no backup, balance lookup or transaction signing.
+The page keeps the current wallet in memory. Reloading clears it. The app does not save backups, check balances or sign transactions.
 
-## BlueWallet
+## Restore
 
-Open **Addresses** and select Native SegWit (BIP84). Compare the first receiving address at index 0 with the corresponding address in BlueWallet.
+- **Codes** and **Words** restore the English recovery words and their drawings. Enter the original passphrase separately if you used one. A typo or an extra space produces different addresses without an error.
+- **Seed** accepts 128 hexadecimal characters. **Root key** accepts a Bitcoin mainnet master `xprv`. Either can derive the addresses and gives full access to the wallet. Neither recovers the original words or passphrase.
 
-- **One address:** each Address QR contains only the receiving address shown next to it.
-- **Watch only:** scan the account QR under [Import wallet](https://bluewallet.io/watch-only/). The zpub reveals all account addresses and history but cannot sign transactions.
-- **Full access:** [import the recovery words](https://bluewallet.io/docs/import-wallet/) in order, without numbers, using the same BIP39 passphrase if set. No QR contains recovery words.
+## Import into a wallet
+
+Open **Addresses** and match the address format and account path in your wallet. Compare the first receiving address at index 0 in both places.
+
+- Each address QR contains one receiving address.
+- For a watch-only account, select Native SegWit (BIP84) and scan the account QR in a wallet that accepts a `zpub`. Anyone with this key can track the account but cannot sign transactions with it.
+- For full access, choose BIP39 recovery in your wallet. Enter the words in order without numbers and use the same passphrase if you set one.
 
 ## How the cards work
 
 Each word has a fixed position in the [English word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt), from 0 to 2047. Universe uses that index to draw a planet and place a star. Animals uses five bits for one of 32 species and six bits for a number from 01 to 64. The phrase entropy determines where each animal stands. Position labels show word order. Select a card to see the full code. You need the full codes, including the numbers, for recovery.
 
-For example, `about` is word 3 when counting from zero. Its binary representation is `00000000011`. The planet is labeled `U-0003` and the animal is labeled `worm-01`. Older `C-0003` codes still work.
+For example, `about` is word 3 when counting from zero. Its binary representation is `00000000011`. Its Universe code is `U-0003` and its Animals code is `worm-01`. Older `C-0003` codes still work.
 
 Recovery reads the printed codes in order, including duplicates. It checks the BIP39 checksum. A valid checksum cannot prove you recovered the intended phrase. The illustrations are not encrypted and the app does not recognize images.
 
