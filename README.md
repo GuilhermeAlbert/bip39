@@ -25,11 +25,13 @@ Open **Addresses** and match the address format and account path in your wallet.
 
 ## How the cards work
 
-Each word has a fixed position in the [English word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt), from 0 to 2047. Universe uses that index to draw a planet and place a star. Animals uses five bits for one of 32 species and six bits for a number from 01 to 64. The phrase entropy determines where each animal stands. Position labels show word order. Select a card to see the full code. You need the full codes, including the numbers, for recovery.
+Each word has an index from 0 to 2047 in the [English word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt). Universe uses that index to draw a planet and place a star. For example, `about` has index 3 and code `U-0003`.
 
-For example, `about` is word 3 when counting from zero. Its binary representation is `00000000011`. Its Universe code is `U-0003` and its Animals code is `worm-01`. Older `C-0003` codes still work.
+Animals assigns a different species to every position, even when a word repeats. Each word keeps its usual animal if available. Otherwise the app picks from the remaining species in a fixed order. The same phrase always recreates the same cards and farm.
 
-Recovery reads the printed codes in order, including duplicates. It checks the BIP39 checksum. A valid checksum cannot prove you recovered the intended phrase. The illustrations are not encrypted and the app does not recognize images.
+Select a card for its full recovery code. For example, two consecutive occurrences of `abandon` at the start of a phrase give `fox-01` and `cow-100`. Two digits refer to the original list of 32 species. Three digits refer to the species still available at that position.
+
+Enter the full codes in order, including every digit. Older animal codes with repeats and legacy `C-0000` codes still restore the original words. The BIP39 checksum catches some mistakes, but a valid checksum cannot confirm you recovered the intended wallet. The app reads codes, not images.
 
 ## Bitcoin addresses
 
