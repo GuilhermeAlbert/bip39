@@ -262,8 +262,8 @@ details p,
   }
 }
 
-.encoding {
-  scroll-margin-top: 24px;
+#visual-encoding {
+  scroll-margin-top: 16px;
 }
 
 .wallet-status {

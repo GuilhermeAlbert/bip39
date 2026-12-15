@@ -28,7 +28,7 @@ export function App({
 
   const [generationError, setGenerationError] = useState(false);
 
-  const encoding = useRef<HTMLElement>(null);
+  const encodingTitle = useRef<HTMLHeadingElement>(null);
 
   const phrase = session?.phrase ?? null;
 
@@ -44,7 +44,9 @@ export function App({
   useEffect(() => {
     if (!revision) return;
 
-    if (!encoding.current) {
+    const title = encodingTitle.current;
+
+    if (!title) {
       window.scrollTo(0, 0);
       return;
     }
@@ -53,8 +55,9 @@ export function App({
       '(prefers-reduced-motion: reduce)',
     ).matches;
 
-    encoding.current.focus({ preventScroll: true });
-    encoding.current.scrollIntoView({
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({
+      block: 'start',
       behavior: reduced ? 'instant' : 'smooth',
     });
   }, [revision]);
@@ -175,7 +178,7 @@ export function App({
                 <KeyDetails source={source} />
                 {phrase && (
                   <VisualEncoding
-                    ref={encoding}
+                    ref={encodingTitle}
                     phrase={phrase}
                     animals={animals}
                     onChange={setAnimals}

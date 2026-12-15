@@ -10,20 +10,17 @@ export function VisualEncoding({
   animals,
   onChange,
 }: {
-  ref: Ref<HTMLElement>;
+  ref: Ref<HTMLHeadingElement>;
   phrase: Phrase;
   animals: boolean;
   onChange: (animals: boolean) => void;
 }): ReactNode {
   return (
-    <section
-      ref={ref}
-      className="encoding"
-      tabIndex={-1}
-      aria-label="Visual encoding"
-    >
+    <section aria-labelledby="visual-encoding">
       <div className="bar">
-        <h2>Visual encoding</h2>
+        <h2 id="visual-encoding" ref={ref} tabIndex={-1}>
+          Visual encoding
+        </h2>
         <div className="tabs">
           <button aria-pressed={!animals} onClick={() => onChange(false)}>
             <Orbit /> Universe
