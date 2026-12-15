@@ -1,0 +1,47 @@
+import { useMemo, useState } from "react";
+import { ChevronDown, WalletCards, Eye, EyeOff } from "lucide-react";
+import type { Phrase } from "./phrase";
+import { addresses } from "./addresses";
+
+export function Wallet({ phrase }: { phrase: Phrase }) {
+  const [visible, show] = useState(true);
+  const rows = useMemo(
+    () => addresses(phrase.words.map((w) => w.word).join(" ")),
+    [phrase],
+  );
+  return (
+    <>
+      <section className="words">
+        <button onClick={() => show(!visible)}>
+          {visible ? <EyeOff /> : <Eye />}
+          {visible ? "Hide words" : "Show words"}
+        </button>
+        {visible && (
+          <ol>
+            {phrase.words.map(({ word }, i) => (
+              <li key={i}>{word}</li>
+            ))}
+          </ol>
+        )}
+      </section>
+      <details open>
+        <summary>
+          <WalletCards />
+          Bitcoin addresses <small>Mainnet</small>
+          <ChevronDown />
+        </summary>
+        <p>
+          First receiving address for each account type. No BIP39 passphrase. No
+          balance lookup.
+        </p>
+        {rows.map((row) => (
+          <div className="address" key={row.path}>
+            <b>{row.name}</b>
+            <samp>{row.path}</samp>
+            <samp>{row.address}</samp>
+          </div>
+        ))}
+      </details>
+    </>
+  );
+}

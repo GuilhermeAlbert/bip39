@@ -1,3 +1,6 @@
+import { Wallet } from "./Wallet";
+import { VisualControls } from "./VisualControls";
+import { codeFor } from "./visual";
 import { Constellation } from "./Constellation";
 import { memo, useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -58,21 +61,11 @@ function App({
       <main className="wrap">
         <h1>Mnemonic explorer</h1>
         <p>
-          Generate a BIP39 phrase and see how each word maps to a planet or a
-          creature.
+          These are valid Bitcoin recovery words. Use them for learning only.
+          Never send funds to these addresses.
         </p>
         <div className="bar">
-          <div className="tabs">
-            <button
-              aria-pressed={!creatures}
-              onClick={() => setCreatures(false)}
-            >
-              <Orbit /> Universe
-            </button>
-            <button aria-pressed={creatures} onClick={() => setCreatures(true)}>
-              <PawPrint /> Creatures
-            </button>
-          </div>
+          <h2>Recovery words</h2>
           <div className="actions">
             <label>
               <select
@@ -93,8 +86,28 @@ function App({
             </button>
           </div>
         </div>
+
+        <Wallet key={entropy} phrase={phrase} />
+        <div className="bar">
+          <h2>Visual encoding</h2>
+          <div className="tabs">
+            <button
+              aria-pressed={!creatures}
+              onClick={() => setCreatures(false)}
+            >
+              <Orbit /> Universe
+            </button>
+            <button aria-pressed={creatures} onClick={() => setCreatures(true)}>
+              <PawPrint /> Creatures
+            </button>
+          </div>
+        </div>
+        <p className="notice">
+          The illustrations and codes are reversible. They offer no encryption.
+          Keep them private.
+        </p>
         <div className="grid">
-          {words.map(({ word, index }, i) => (
+          {words.map(({ index }, i) => (
             <button
               className="card"
               key={i}
@@ -109,10 +122,20 @@ function App({
               ) : (
                 <Planet index={index} />
               )}
-              <span>{word}</span>
+              <span>{codeFor(index, creatures)}</span>
             </button>
           ))}
         </div>
+        <VisualControls
+          phrase={phrase}
+          creatures={creatures}
+          onRestore={({ phrase, creatures }) => {
+            select(0);
+            setPhrase(phrase);
+            setCreatures(creatures);
+            window.scrollTo(0, 0);
+          }}
+        />
         {!creatures && (
           <details>
             <summary>
@@ -144,7 +167,7 @@ function App({
         </details>
         <footer>
           <Info size={16} />
-          For demonstration only. Never use these words to secure a wallet.
+          Generated locally in this tab. Reloading creates a new phrase.
         </footer>
       </main>
       <dialog ref={dialog} aria-label="Word details">
