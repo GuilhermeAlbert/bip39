@@ -5,7 +5,7 @@ body {
   font:
     15px/1.5 -apple-system,
     BlinkMacSystemFont,
-    "Segoe UI",
+    'Segoe UI',
     sans-serif;
   color: #fafaff;
   color-scheme: dark;
@@ -105,7 +105,7 @@ details {
 .tabs button {
   height: 34px;
 }
-[aria-pressed="true"] {
+[aria-pressed='true'] {
   background: #2c2c39;
   color: white;
   box-shadow: inset 0 0 0 1px #393947;
@@ -152,7 +152,7 @@ label svg {
     monospace;
 }
 .card:before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0 0 20%;
   z-index: -1;
@@ -407,7 +407,7 @@ textarea {
 .tools button {
   padding: 0 10px;
 }
-[role="alert"] {
+[role='alert'] {
   color: #ffac9b;
 }
 @media (max-width: 960px) {

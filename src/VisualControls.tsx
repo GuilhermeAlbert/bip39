@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
-import { ChevronDown, ScanLine } from "lucide-react";
-import { readCodes, codeFor } from "@/engine/bip39/visual";
-import type { Phrase } from "@/engine/bip39/phrase";
+import { useRef, useState } from 'react';
+import { ChevronDown, ScanLine } from 'lucide-react';
+import { readCodes, codeFor } from '@/engine/bip39/visual';
+import type { Phrase } from '@/engine/bip39/phrase';
 
 export function VisualControls({
   phrase,
@@ -19,7 +19,7 @@ export function VisualControls({
       <summary>
         <ScanLine />
         Restore from codes
-        <ChevronDown style={{ marginLeft: "auto" }} />
+        <ChevronDown style={{ marginLeft: 'auto' }} />
       </summary>
       <p>
         Enter the codes in order, separated by spaces. Use one set, either
@@ -38,9 +38,10 @@ export function VisualControls({
       <div className="tools">
         <button
           onClick={() => {
-            field.current!.value = phrase.words
+            if (!field.current) return;
+            field.current.value = phrase.words
               .map((w) => codeFor(w.index, creatures))
-              .join(" ");
+              .join(' ');
             setError(false);
           }}
         >
@@ -49,9 +50,10 @@ export function VisualControls({
         <button
           className="primary"
           onClick={() => {
+            if (!field.current) return;
             try {
-              const result = readCodes(field.current!.value);
-              field.current!.value = "";
+              const result = readCodes(field.current.value);
+              field.current.value = '';
               setError(false);
               onRestore(result);
             } catch {

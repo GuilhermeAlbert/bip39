@@ -1,9 +1,10 @@
-import { Wallet } from "./Wallet";
-import { VisualControls } from "./VisualControls";
-import { codeFor } from "@/engine/bip39/visual";
-import { Constellation } from "./Constellation";
-import { memo, useState, useRef, useEffect } from "react";
-import { createRoot } from "react-dom/client";
+import { wordCounts } from '@/engine/bip39/phrase';
+import { Wallet } from './Wallet';
+import { VisualControls } from './VisualControls';
+import { codeFor } from '@/engine/bip39/visual';
+import { Constellation } from './Constellation';
+import { memo, useState, useRef, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import {
   Sparkles,
   Orbit,
@@ -14,17 +15,18 @@ import {
   ArrowUpRight,
   Info,
   X,
-} from "lucide-react";
-import { loadGenerator } from "@/lib/wasm";
-import { planet } from "@/lib/planet";
-import { Creature } from "./Creature";
-import "./style.css";
+} from 'lucide-react';
+import { loadGenerator } from '@/lib/wasm';
+import { planet } from '@/lib/planet';
+import { Creature } from './Creature';
+import './style.css';
 
 const Planet = memo(function Planet({ index }: { index: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const canvas = ref.current!;
-    const ctx = canvas.getContext("2d")!;
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return;
     ctx.clearRect(0, 0, 320, 240);
     planet(ctx, index);
   }, [index]);
@@ -42,6 +44,7 @@ function App({
   const dialog = useRef<HTMLDialogElement>(null);
   const { words, entropy, checksum } = phrase;
   const current = words[selected];
+  if (!current) return null;
   function renew(n: number) {
     select(0);
     setPhrase(generate(n));
@@ -73,7 +76,7 @@ function App({
                 value={words.length}
                 onChange={(e) => renew(Number(e.target.value))}
               >
-                {[12, 15, 18, 21, 24].map((n) => (
+                {wordCounts.map((n) => (
                   <option key={n} value={n}>
                     {n} words
                   </option>
@@ -113,10 +116,10 @@ function App({
               key={i}
               onClick={() => {
                 select(i);
-                dialog.current!.showModal();
+                dialog.current?.showModal();
               }}
             >
-              <span className="number">{String(i + 1).padStart(2, "0")}</span>
+              <span className="number">{String(i + 1).padStart(2, '0')}</span>
               {creatures ? (
                 <Creature index={index} />
               ) : (
@@ -151,7 +154,7 @@ function App({
         )}
         <details>
           <summary>
-            <Binary /> Entropy &amp; checksum{" "}
+            <Binary /> Entropy &amp; checksum{' '}
             <small>
               {entropy.length} + {checksum.length} bits
             </small>
@@ -162,7 +165,7 @@ function App({
             from the SHA-256 hash of the entropy.
           </p>
           <code>
-            {entropy.match(/.{8}/g)?.join(" ")} <mark>{checksum}</mark>
+            {entropy.match(/.{8}/g)?.join(' ')} <mark>{checksum}</mark>
           </code>
         </details>
         <footer>
@@ -174,7 +177,7 @@ function App({
         <button
           className="close"
           aria-label="Close"
-          onClick={() => dialog.current!.close()}
+          onClick={() => dialog.current?.close()}
         >
           <X />
         </button>
@@ -205,7 +208,9 @@ function App({
     </>
   );
 }
-const root = createRoot(document.getElementById("root")!);
+const container = document.getElementById('root');
+if (!container) throw Error('Missing app root');
+const root = createRoot(container);
 loadGenerator()
   .then((generate) => root.render(<App generate={generate} />))
   .catch(() =>

@@ -11,6 +11,7 @@ const hues = [19, 202, 274, 165, 350, 40, 219, 184, 9, 245, 93, 314];
 export function planet(ctx: CanvasRenderingContext2D, index: number) {
   const random = randomStream(index * 7919);
   const hue = hues[index % hues.length];
+  if (hue === undefined) throw Error('Invalid planet index');
   const ringed = random() < 0.32;
   const radius = ringed ? 68 : 84;
   const phase = random() * 20;
@@ -26,8 +27,8 @@ export function planet(ctx: CanvasRenderingContext2D, index: number) {
     0,
     radius * 1.45,
   );
-  glow.addColorStop(0, "hsla(" + hue + ",90%,65%,.23)");
-  glow.addColorStop(1, "transparent");
+  glow.addColorStop(0, 'hsla(' + hue + ',90%,65%,.23)');
+  glow.addColorStop(1, 'transparent');
   ctx.fillStyle = glow;
   ctx.fillRect(-150, -150, 300, 300);
 
@@ -45,11 +46,11 @@ export function planet(ctx: CanvasRenderingContext2D, index: number) {
       );
       ctx.lineWidth = 1.3;
       ctx.strokeStyle =
-        "hsla(" +
+        'hsla(' +
         hue +
-        ",75%,82%," +
+        ',75%,82%,' +
         (r > 126 && r < 131 ? 0.03 : random() * 0.6) +
-        ")";
+        ')';
       ctx.stroke();
     }
   }
@@ -75,13 +76,13 @@ export function planet(ctx: CanvasRenderingContext2D, index: number) {
       const value =
         (52 + terrain * 13 + random() * 9) * (light + 0.13) + 18 * (1 - z) ** 4;
       ctx.fillStyle =
-        "hsl(" +
+        'hsl(' +
         (hue + terrain * 9) +
-        " " +
+        ' ' +
         (68 - 12 * terrain) +
-        "% " +
+        '% ' +
         value +
-        "%)";
+        '%)';
       ctx.fillRect(x, y, 1, 1);
     }
   }

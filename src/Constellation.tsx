@@ -1,5 +1,5 @@
-import { type Phrase } from "@/engine/bip39/phrase";
-import { randomStream } from "@/lib/planet";
+import { type Phrase } from '@/engine/bip39/phrase';
+import { randomStream } from '@/lib/planet';
 
 // Coordinates depend only on the word index. Repeated words revisit the same star.
 const stars = Array.from({ length: 2048 }, (_, index) => {
@@ -15,7 +15,11 @@ const sky = (
 );
 
 export function Constellation({ words }: Phrase) {
-  const points = words.map(({ index }) => stars[index]);
+  const points = words.map(({ index, word }) => {
+    const star = stars[index];
+    if (!star) throw Error('Unknown star');
+    return { ...star, word };
+  });
   return (
     <svg
       className="sky"
@@ -25,7 +29,7 @@ export function Constellation({ words }: Phrase) {
     >
       {sky}
       <polyline
-        points={points.map((p) => p.cx + "," + p.cy).join(" ")}
+        points={points.map((p) => p.cx + ',' + p.cy).join(' ')}
         stroke="#aea4fa"
         strokeWidth="1.5"
         fill="none"
@@ -33,11 +37,11 @@ export function Constellation({ words }: Phrase) {
       {points.map((point, i) => (
         <circle
           key={i}
-          {...point}
+          {...{ cx: point.cx, cy: point.cy }}
           r={i === 0 ? 6 : 4}
-          fill={i === 0 ? "#ffd587" : "white"}
+          fill={i === 0 ? '#ffd587' : 'white'}
         >
-          <title>{words[i].word}</title>
+          <title>{point.word}</title>
         </circle>
       ))}
     </svg>
