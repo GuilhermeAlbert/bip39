@@ -8,7 +8,7 @@ Generate an English BIP39 phrase and derive Bitcoin mainnet receiving addresses 
 
 Choose 12, 15, 18, 21 or 24 words. Switching between Universe and Animals keeps the same phrase. Select a card to see its word, index and 11 bits. Universe opens the constellation by default.
 
-**Restore from codes** accepts a complete series of U or C codes. The browser keeps the phrase in memory. Reloading generates a new one. There is no backup, balance lookup or transaction signing.
+**Restore** accepts visual codes, English words, a 128-character hex seed or a master xprv. Only words and codes support a BIP39 passphrase and visual encoding. A seed or xprv gives full wallet access. Never enter funded wallet secrets here. The browser keeps the phrase in memory. Reloading generates a new one. There is no backup, balance lookup or transaction signing.
 
 ## BlueWallet
 
@@ -16,7 +16,7 @@ Open **Addresses** and select Native SegWit (BIP84). Compare the first receiving
 
 - **One address:** each Address QR contains only the receiving address shown next to it.
 - **Watch only:** scan the account QR under [Import wallet](https://bluewallet.io/watch-only/). The zpub reveals all account addresses and history but cannot sign transactions.
-- **Full access:** [import the recovery words](https://bluewallet.io/docs/import-wallet/) in order, without numbers or an extra passphrase. No QR contains recovery words.
+- **Full access:** [import the recovery words](https://bluewallet.io/docs/import-wallet/) in order, without numbers, using the same BIP39 passphrase if set. No QR contains recovery words.
 
 ## How the cards work
 
@@ -28,7 +28,7 @@ Recovery reads the printed codes in order, including duplicates. It checks the B
 
 ## Bitcoin addresses
 
-The explorer derives external addresses in groups of five from account zero on Bitcoin mainnet, using an empty BIP39 passphrase.
+The explorer derives external addresses in groups of five from account zero on Bitcoin mainnet, using an optional BIP39 passphrase for mnemonic input.
 
 | Address type | First receiving path |
 | --- | --- |

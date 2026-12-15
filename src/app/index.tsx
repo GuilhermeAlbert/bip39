@@ -4,21 +4,20 @@ import { wordCounts, type Phrase } from '@/engine/bip39/phrase';
 import { SiteHeader } from './_components/site-header';
 import { PhraseDetails } from './_components/phrase-details';
 import { VisualGrid } from './_components/visual-grid';
-import { VisualControls } from './_components/visual-controls';
+import {
+  VisualControls,
+  KeyDetails,
+  type Session,
+} from './_components/visual-controls';
 import { Wallet } from './_components/wallet';
 import { Addresses } from './_components/addresses';
 import { About } from './_components/about';
 
-const sections = [
-  'Explore',
-  'Addresses',
-  'Restore from codes',
-  'About',
-] as const;
+const sections = ['Explore', 'Addresses', 'Restore', 'About'] as const;
 
 const confirmReplacement = () =>
   window.confirm(
-    'Replace the current phrase and all its addresses? You will need the original recovery words to access this wallet again.',
+    'Replace the active wallet? Save your current recovery information first.',
   );
 
 export function App({
@@ -28,14 +27,39 @@ export function App({
 }): ReactNode {
   const [section, open] = useState<(typeof sections)[number]>('Explore');
 
-  const [phrase, setPhrase] = useState(() => generate(12));
+  const [session, setSession] = useState<Session>(() => ({
+    phrase: generate(12),
+    passphrase: '',
+  }));
+
+  const { phrase } = session;
+
+  const source = session.phrase
+    ? {
+        mnemonic: session.phrase.words.map((w) => w.word).join(' '),
+        passphrase: session.passphrase,
+      }
+    : session.source;
 
   const [animals, setAnimals] = useState(false);
 
-  const { words, entropy } = phrase;
+  const words = phrase?.words ?? [];
+
+  const entropy = phrase?.entropy;
+
+  const keys = (
+    <KeyDetails
+      key={entropy}
+      source={source}
+      change={(passphrase) => {
+        if (phrase) setSession({ phrase, passphrase });
+      }}
+    />
+  );
 
   function renew(n: number) {
-    if (confirmReplacement()) setPhrase(generate(n));
+    if (confirmReplacement())
+      setSession({ phrase: generate(n), passphrase: '' });
   }
 
   return (
@@ -53,30 +77,43 @@ export function App({
             </button>
           ))}
         </nav>
-        {section === 'Addresses' && <Addresses phrase={phrase} />}
+        {section === 'Addresses' && <Addresses source={source} />}
         {section === 'About' && <About />}
-        {section === 'Restore from codes' && (
+        {section === 'Restore' && (
           <VisualControls
             phrase={phrase}
             animals={animals}
-            onRestore={({ phrase, animals }) => {
-              if (phrase.entropy !== entropy && !confirmReplacement()) return;
+            onRestore={(next, animals) => {
+              if (!confirmReplacement()) return;
 
-              setPhrase(phrase);
-              open('Explore');
+              setSession(next);
+              open(next.phrase ? 'Explore' : 'Addresses');
               setAnimals(animals);
               window.scrollTo(0, 0);
             }}
           />
         )}
-        {section === 'Explore' && (
+        {section === 'Explore' && !phrase && (
+          <section>
+            <h1>Imported {'seed' in source ? 'seed' : 'root key'}</h1>
+            <p>
+              Open Addresses to see this wallet. Restore from words or codes to
+              view a visual encoding.
+            </p>
+            {keys}
+            <button className="primary" onClick={() => renew(12)}>
+              Generate new phrase
+            </button>
+          </section>
+        )}
+        {section === 'Explore' && phrase && (
           <>
             <h1>Mnemonic explorer</h1>
             <p>
               Generate a Bitcoin recovery phrase or select Addresses to see
-              receiving addresses. Anyone with the words or codes can spend the
-              funds. This hosted generator has not been audited. For savings,
-              create your wallet directly in BlueWallet or on a hardware device.
+              receiving addresses. Keep the words and codes private. This hosted
+              generator has not been audited. For savings, create your wallet
+              directly in BlueWallet or on a hardware device.
             </p>
             <div className="bar">
               <h2>Recovery words</h2>
@@ -103,6 +140,7 @@ export function App({
 
             <div data-nosnippet="">
               <Wallet key={entropy} phrase={phrase} />
+              {keys}
               <div className="bar">
                 <h2>Visual encoding</h2>
                 <div className="tabs">

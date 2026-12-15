@@ -22,3 +22,32 @@ textarea {
 [role='alert'] {
   color: #ffac9b;
 }
+
+.keys input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  background: #090a10;
+  border: 1px solid #383a48;
+  border-radius: 8px;
+  padding: 12px;
+  color: white;
+}
+
+.keys samp {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 8px 0 18px;
+  user-select: all;
+}
+
+.restore .tabs {
+  flex-wrap: wrap;
+}
+.keys label {
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  border: none;
+}

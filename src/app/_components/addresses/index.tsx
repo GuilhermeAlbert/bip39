@@ -1,8 +1,7 @@
 import { type ReactNode, useMemo, useState } from 'react';
 import { Check, ChevronDown, Copy, QrCode } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { accountFor, standards } from '@/engine/bip39/addresses';
-import type { Phrase } from '@/engine/bip39/phrase';
+import { accountFor, standards, type Source } from '@/engine/bip39/addresses';
 
 function CopyValue({
   value,
@@ -35,7 +34,7 @@ function CopyValue({
 
 const pageSize = 5;
 
-export function Addresses({ phrase }: { phrase: Phrase }): ReactNode {
+export function Addresses({ source }: { source: Source }): ReactNode {
   const [purpose, setPurpose] = useState<number>(84);
 
   const [start, setStart] = useState(0);
@@ -43,8 +42,8 @@ export function Addresses({ phrase }: { phrase: Phrase }): ReactNode {
   const standard = standards.find((s) => s.purpose === purpose) ?? standards[2];
 
   const account = useMemo(
-    () => accountFor(phrase.words.map((w) => w.word).join(' '), standard),
-    [standard, phrase],
+    () => accountFor(source, standard),
+    [standard, source],
   );
 
   const rows = useMemo(
@@ -58,7 +57,16 @@ export function Addresses({ phrase }: { phrase: Phrase }): ReactNode {
   return (
     <section className="addresses" data-nosnippet="">
       <h1>Receiving addresses</h1>
-      <p>Bitcoin mainnet · Account 0 · No BIP39 passphrase</p>
+      <p>
+        Bitcoin mainnet · Account 0 ·{' '}
+        {'passphrase' in source
+          ? source.passphrase
+            ? 'Passphrase active'
+            : 'No BIP39 passphrase'
+          : 'seed' in source
+            ? 'Imported seed'
+            : 'Imported root key'}
+      </p>
       <div className="bar">
         <label>
           <select
@@ -143,30 +151,35 @@ export function Addresses({ phrase }: { phrase: Phrase }): ReactNode {
               </div>
             </div>
           </details>
-          <details>
-            <summary>
-              Full access · Recovery words
-              <ChevronDown />
-            </summary>
-            <p>
-              In BlueWallet, tap + → Import wallet. Enter the words from Explore
-              in order, separated by spaces, without numbers. Leave the
-              passphrase empty. Select Native SegWit (BIP84), account{' '}
-              {account.path}, if prompted.
-            </p>
-            <p>
-              Anyone with the words or visual codes can spend the funds. For
-              funds you intend to keep, generate your wallet in BlueWallet or on
-              a hardware wallet instead of a hosted web page.
-            </p>
-            <a
-              href="https://bluewallet.io/docs/import-wallet/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              BlueWallet import guide ↗
-            </a>
-          </details>
+          {'passphrase' in source && (
+            <details>
+              <summary>
+                Full access · Recovery words
+                <ChevronDown />
+              </summary>
+              <p>
+                In BlueWallet, tap + → Import wallet. Enter the words from
+                Explore in order, separated by spaces, without numbers.{' '}
+                {source.passphrase
+                  ? 'Use the same BIP39 passphrase.'
+                  : 'Leave the passphrase empty.'}{' '}
+                Select Native SegWit (BIP84), account {account.path}, if
+                prompted.
+              </p>
+              <p>
+                Keep your recovery details private. For funds you intend to
+                keep, generate your wallet in BlueWallet or on a hardware wallet
+                instead of a hosted web page.
+              </p>
+              <a
+                href="https://bluewallet.io/docs/import-wallet/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                BlueWallet import guide ↗
+              </a>
+            </details>
+          )}
         </>
       ) : (
         <p>
