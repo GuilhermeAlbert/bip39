@@ -1,3 +1,4 @@
+import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js';
 import { HDKey } from '@scure/bip32';
 import { mnemonicToSeedSync } from '@scure/bip39';
 import { p2pkh, p2sh, p2wpkh, p2tr } from '@scure/btc-signer';
@@ -25,16 +26,77 @@ type Standard = (typeof standards)[number];
 
 const bip84Versions = { public: 0x04b24746, private: 0x04b2430c };
 
-export function accountFor(mnemonic: string, standard: Standard) {
-  const seed = mnemonicToSeedSync(mnemonic);
+export type Source =
+  | { mnemonic: string; passphrase: string }
+  | { seed: string }
+  | { xprv: string };
 
+function master(source: Source, versions?: typeof bip84Versions) {
+  if ('xprv' in source) {
+    const key = HDKey.fromExtendedKey(source.xprv);
+
+    try {
+      if (key.depth !== 0 || !key.privateKey || !key.chainCode)
+        throw Error('Expected a private master key');
+
+      return new HDKey({
+        privateKey: key.privateKey,
+        chainCode: key.chainCode,
+        versions,
+      });
+    } finally {
+      key.wipePrivateData();
+    }
+  }
+
+  if ('seed' in source && !/^[a-f0-9]{128}$/i.test(source.seed))
+    throw Error('Expected a BIP39 seed');
+
+  const seed =
+    'seed' in source
+      ? hexToBytes(source.seed)
+      : mnemonicToSeedSync(source.mnemonic, source.passphrase);
+
+  try {
+    return HDKey.fromMasterSeed(seed, versions);
+  } finally {
+    seed.fill(0);
+  }
+}
+
+export function rootKey(source: Source) {
+  const key = master(source);
+
+  try {
+    return key.privateExtendedKey;
+  } finally {
+    key.wipePrivateData();
+  }
+}
+
+export function seedHex(source: Source) {
+  if ('xprv' in source) return null;
+
+  if ('seed' in source) return source.seed;
+
+  const seed = mnemonicToSeedSync(source.mnemonic, source.passphrase);
+
+  try {
+    return bytesToHex(seed);
+  } finally {
+    seed.fill(0);
+  }
+}
+
+export function accountFor(source: Source | string, standard: Standard) {
   const versions = standard.purpose === 84 ? bip84Versions : undefined;
 
   const path = 'm/' + standard.purpose + "'/0'/0'";
 
-  const root = HDKey.fromMasterSeed(seed, versions);
-
-  seed.fill(0);
+  const root = master(
+    typeof source === 'string' ? { mnemonic: source, passphrase: '' } : source,
+    versions,
+  );
 
   try {
     const account = root.derive(path);
