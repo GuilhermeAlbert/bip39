@@ -27,11 +27,11 @@ Open **Addresses** and match the address format and account path in your wallet.
 
 Each word has an index from 0 to 2047 in the [English word list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt). Universe uses that index to draw a planet and place a star. For example, `about` has index 3 and code `U-0003`.
 
-Animals assigns a different species to every position, even when a word repeats. Each word keeps its usual animal if available. Otherwise the app picks from the remaining species in a fixed order. The same phrase always recreates the same cards and farm.
+Animals maps each word to one of 2,048 species. The cards use scientific names and [PhyloPic](https://www.phylopic.org/) silhouettes from the CC0 collection (build 564). The catalog includes extinct animals.
 
-Select a card for its full recovery code. For example, two consecutive occurrences of `abandon` at the start of a phrase give `fox-01` and `cow-100`. Two digits refer to the original list of 32 species. Three digits refer to the species still available at that position.
+Select a card for its recovery code. The first occurrence of `abandon` always gives `abalistes-stellaris`. If a word repeats, the card shows an unused species. A suffix such as `~01` points back to the first occurrence at position 1. The same phrase always recreates the same cards and farm.
 
-Enter the full codes in order, including every digit. Older animal codes with repeats and legacy `C-0000` codes still restore the original words. The BIP39 checksum catches some mistakes, but a valid checksum cannot confirm you recovered the intended wallet. The app reads codes, not images.
+Keep the full codes in order, including any suffixes. Restore still accepts older codes such as `fox-01`, `cow-100` and `C-0000`. Anyone with the codes can recover the words. The BIP39 checksum catches some mistakes, but a valid checksum cannot confirm you recovered the intended wallet.
 
 ## Bitcoin addresses
 
@@ -44,11 +44,17 @@ The explorer derives external addresses in groups of five from account zero on B
 | [Native SegWit](https://bips.dev/84/) | `m/84'/0'/0'/0/0` |
 | [Taproot](https://bips.dev/86/) | `m/86'/0'/0'/0/0` |
 
-Rust generates the [BIP39](https://bips.dev/39/) words and indices from browser randomness through WebAssembly. The web app uses Scure libraries for checksum validation and [BIP32](https://bips.dev/32/) key derivation.
+The browser supplies randomness through Web Crypto. Rust handles [BIP39](https://bips.dev/39/), [BIP32](https://bips.dev/32/), address derivation, visual codes and QR generation in WebAssembly. React renders the interface.
+
+## Use offline
+
+Open **About** and download the explorer and its SHA-256 checksum. The HTML file contains the app, WebAssembly and artwork. You can open it without a server or network connection.
+
+From the download directory, run `shasum -a 256 -c bip39.sha256` to check that the file matches the published build. A checksum downloaded from the same site cannot detect a compromise of that site.
 
 ## Run locally
 
-Install Node.js 24 and Rust through rustup. The Rust toolchain file selects the WebAssembly target.
+Install Node.js 24, rustup and Clang with WebAssembly support. The Rust toolchain file selects the WebAssembly target and LLVM tools.
 
 ```sh
 npm ci
@@ -56,5 +62,3 @@ npm run dev
 ```
 
 Run `npm test` for the Rust and TypeScript tests. Run `npm run build` to compile WebAssembly, check types and build the static site in `dist/`.
-
-Animal artwork by [Twemoji](https://github.com/jdecked/twemoji) (Twitter and contributors), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
