@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { House, Binary, ChevronDown, Sparkles } from 'lucide-react';
+import { House, Binary, ChevronDown, Sparkles } from '@/app/_components/icons';
 import type { AnimalCode } from '@/engine/bip39/animals';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { Farm } from '../farm';

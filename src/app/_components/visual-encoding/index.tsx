@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react';
-import { Orbit, PawPrint } from 'lucide-react';
+import { Orbit, PawPrint } from '@/app/_components/icons';
 import { animalsFor } from '@/engine/bip39/animals';
 import type { Phrase } from '@/engine/bip39/phrase';
 import { VisualGrid } from '../visual-grid';

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Star } from 'lucide-react';
+import { Star } from '@/app/_components/icons';
 
 export function SiteHeader(): ReactNode {
   return (

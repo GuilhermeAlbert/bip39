@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from '@/app/_components/icons';
 
 export function Passphrase({
   value,

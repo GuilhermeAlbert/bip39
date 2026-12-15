@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Info } from 'lucide-react';
+import { Info } from '@/app/_components/icons';
 import type { Phrase } from '@/engine/bip39/phrase';
 import type { Session } from '@/engine/bip39/restore';
 import { SiteHeader } from './_components/site-header';

@@ -1,5 +1,5 @@
 import { type ReactNode, useMemo, useState } from 'react';
-import { Check, ChevronDown, Copy, QrCode } from 'lucide-react';
+import { Check, ChevronDown, Copy, QrCode } from '@/app/_components/icons';
 import { QRCodeSVG } from 'qrcode.react';
 import { accountFor, standards, type Source } from '@/engine/bip39/addresses';
 

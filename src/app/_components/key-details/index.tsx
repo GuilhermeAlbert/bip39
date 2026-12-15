@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ChevronDown, KeyRound } from 'lucide-react';
+import { ChevronDown, KeyRound } from '@/app/_components/icons';
 import { rootKey, seedHex, type Source } from '@/engine/bip39/addresses';
 
 function KeyValues({ source }: { source: Source }): ReactNode {

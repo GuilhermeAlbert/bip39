@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ChevronDown, Plus, RefreshCw } from 'lucide-react';
+import { ChevronDown, Plus, RefreshCw } from '@/app/_components/icons';
 import { wordCounts } from '@/engine/bip39/phrase';
 import { Passphrase } from '../passphrase';
 
