@@ -50,36 +50,41 @@ export function App({
           </div>
         </div>
 
-        <Wallet key={entropy} phrase={phrase} />
-        <div className="bar">
-          <h2>Visual encoding</h2>
-          <div className="tabs">
-            <button
-              aria-pressed={!creatures}
-              onClick={() => setCreatures(false)}
-            >
-              <Orbit /> Universe
-            </button>
-            <button aria-pressed={creatures} onClick={() => setCreatures(true)}>
-              <PawPrint /> Creatures
-            </button>
+        <div data-nosnippet="">
+          <Wallet key={entropy} phrase={phrase} />
+          <div className="bar">
+            <h2>Visual encoding</h2>
+            <div className="tabs">
+              <button
+                aria-pressed={!creatures}
+                onClick={() => setCreatures(false)}
+              >
+                <Orbit /> Universe
+              </button>
+              <button
+                aria-pressed={creatures}
+                onClick={() => setCreatures(true)}
+              >
+                <PawPrint /> Creatures
+              </button>
+            </div>
           </div>
+          <p className="notice">
+            The illustrations and codes are reversible. They offer no
+            encryption. Keep them private.
+          </p>
+          <VisualGrid key={entropy} phrase={phrase} creatures={creatures} />
+          <VisualControls
+            phrase={phrase}
+            creatures={creatures}
+            onRestore={({ phrase, creatures }) => {
+              setPhrase(phrase);
+              setCreatures(creatures);
+              window.scrollTo(0, 0);
+            }}
+          />
+          <PhraseDetails phrase={phrase} creatures={creatures} />
         </div>
-        <p className="notice">
-          The illustrations and codes are reversible. They offer no encryption.
-          Keep them private.
-        </p>
-        <VisualGrid key={entropy} phrase={phrase} creatures={creatures} />
-        <VisualControls
-          phrase={phrase}
-          creatures={creatures}
-          onRestore={({ phrase, creatures }) => {
-            setPhrase(phrase);
-            setCreatures(creatures);
-            window.scrollTo(0, 0);
-          }}
-        />
-        <PhraseDetails phrase={phrase} creatures={creatures} />
         <footer>
           <Info size={16} />
           Generated locally in this tab. Reloading creates a new phrase.
