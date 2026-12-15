@@ -51,7 +51,7 @@ function App({
       <header>
         <div className="wrap">
           <strong>
-            <Orbit size={26} /> BIP39
+            <img src="./39.svg" width="34" height="34" alt="" /> BIP39
           </strong>
           <a href="https://github.com/GuilhermeAlbert/bip39">
             GitHub <ArrowUpRight size={16} />
