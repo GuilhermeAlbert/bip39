@@ -88,7 +88,7 @@ mod tests {
 
                 assert_eq!(result.animals, is_animal);
                 assert_eq!(result.phrase.entropy, phrase.entropy);
-                assert_eq!(result.phrase.farm, phrase.farm);
+                assert_eq!(result.phrase.checksum, phrase.checksum);
             }
         }
     }

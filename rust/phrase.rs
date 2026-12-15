@@ -2,7 +2,7 @@ use bip39::{Language, Mnemonic};
 use serde::Serialize;
 use zeroize::{Zeroize, Zeroizing};
 
-use crate::{encoding::animals, graphics::farm};
+use crate::encoding::animals;
 
 #[derive(Serialize)]
 pub struct Word {
@@ -18,7 +18,6 @@ pub struct Phrase {
     pub entropy: String,
     pub checksum: String,
     pub animals: Vec<animals::AnimalCode>,
-    pub farm: farm::Layout,
 }
 
 impl Drop for Phrase {
@@ -59,7 +58,6 @@ fn describe(mnemonic: &Mnemonic) -> Result<Phrase, &'static str> {
     Ok(Phrase {
         words,
         animals: animals::encode(&indices)?,
-        farm: farm::layout(&entropy),
         entropy,
         checksum,
     })

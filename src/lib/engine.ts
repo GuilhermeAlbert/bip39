@@ -11,12 +11,6 @@ export type Phrase = {
   entropy: string;
   checksum: string;
   animals: AnimalCode[];
-  farm: {
-    width: number;
-    height: number;
-    size: number;
-    points: { x: number; y: number }[];
-  };
 };
 
 type Imported = { seed: string } | { xprv: string };

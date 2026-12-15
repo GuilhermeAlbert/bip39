@@ -59,7 +59,7 @@ test('all five lengths and both visual alphabets round-trip through WebAssembly'
 
     assert.equal(phrase.words.length, count);
     assert.equal(new Set(phrase.animals.map((a) => a.animal)).size, count);
-    assert.equal(phrase.farm.points.length, count);
+    assert.equal(new Set(phrase.animals.map((a) => a.image)).size, count);
 
     for (const animals of [true, false]) {
       const codes = animals
