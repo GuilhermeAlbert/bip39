@@ -1,4 +1,4 @@
-// The order is part of the recovery format. The low five bits select a species.
+// The order is part of the recovery format.
 const species = [
   'fox',
   'cow',
@@ -34,32 +34,83 @@ const species = [
   'boar',
 ] as const;
 
-export function animalFor(index: number) {
-  const animal = species[index % species.length];
+type Species = (typeof species)[number];
 
-  if (!animal || !Number.isInteger(index) || index < 0 || index >= 2048)
-    throw RangeError('Invalid animal index');
+export type AnimalCode = {
+  animal: Species;
+  variant: number;
+  code: string;
+};
 
-  const variant = Math.floor(index / species.length) + 1;
+// Two digits keep the original mapping. Three digits encode a word against
+// the species still available after all preceding cards have been dealt.
+const alternateStart = 100;
 
-  return {
-    animal,
-    variant,
-    code: animal + '-' + String(variant).padStart(2, '0'),
-  };
+export function animalsFor(words: readonly { index: number }[]): AnimalCode[] {
+  const remaining = [...species];
+
+  return words.map(({ index }) => {
+    const preferred = species[index % species.length];
+
+    if (!preferred || !Number.isInteger(index) || index < 0 || index >= 2048)
+      throw RangeError('Invalid animal index');
+
+    const alternate = !remaining.includes(preferred);
+
+    const pool = alternate ? remaining : species;
+
+    const animal = pool[index % pool.length];
+
+    if (!animal) throw RangeError('No animals remaining');
+
+    const variant =
+      Math.floor(index / pool.length) + (alternate ? alternateStart : 1);
+
+    remaining.splice(remaining.indexOf(animal), 1);
+
+    return {
+      animal,
+      variant,
+      code: animal + '-' + String(variant).padStart(2, '0'),
+    };
+  });
 }
 
-export function animalIndex(code: string) {
-  const match = /^([a-z]+)-([0-9]{2})$/.exec(code.toLowerCase());
+export function animalIndices(codes: string[]): number[] {
+  const remaining = [...species];
 
-  if (!match) throw Error('Invalid animal code');
+  const legacy = codes.every((code) => /-\d{2}$/.test(code));
 
-  const animal = species.findIndex((name) => name === match[1]);
+  return codes.map((code) => {
+    const match = /^([a-z]+)-(\d{2}|[1-9]\d{2})$/.exec(code.toLowerCase());
 
-  const variant = Number(match[2]);
+    if (!match) throw Error('Invalid animal code');
 
-  if (animal < 0 || variant < 1 || variant > 64)
-    throw Error('Unknown animal or variant');
+    const animal = species.find((name) => name === match[1]);
 
-  return (variant - 1) * species.length + animal;
+    if (!animal) throw Error('Unknown animal');
+
+    const slot = remaining.indexOf(animal);
+
+    if (!legacy && slot === -1) throw Error('Repeated animal');
+
+    const variant = Number(match[2]);
+
+    const alternate = variant >= alternateStart;
+
+    const index = alternate
+      ? (variant - alternateStart) * remaining.length + slot
+      : (variant - 1) * species.length + species.indexOf(animal);
+
+    if (index < 0 || index >= 2048) throw Error('Invalid animal variant');
+
+    const preferred = species[index % species.length];
+
+    if (alternate && preferred && remaining.includes(preferred))
+      throw Error('Unexpected alternate animal');
+
+    if (slot !== -1) remaining.splice(slot, 1);
+
+    return index;
+  });
 }

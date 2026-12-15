@@ -1,7 +1,7 @@
-import { animalFor, animalIndex } from './animals.ts';
+import { animalsFor, animalIndices } from './animals.ts';
 import { mnemonicToEntropy } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
-import { parsePhrase, wordCounts } from './phrase.ts';
+import { parsePhrase, wordCounts, type Phrase } from './phrase.ts';
 
 export function restore(indices: number[]) {
   if (
@@ -24,7 +24,7 @@ export function readCodes(text: string) {
     .split(/[\s,]+/);
 
   if (!/^[UC]-/.test(codes[0] ?? '')) {
-    return { phrase: restore(codes.map(animalIndex)), animals: true };
+    return { phrase: restore(animalIndices(codes)), animals: true };
   }
 
   const prefix = codes[0]?.[0];
@@ -38,8 +38,12 @@ export function readCodes(text: string) {
   };
 }
 
-export function codeFor(index: number, animals: boolean) {
+export function universeCode(index: number) {
+  return 'U-' + String(index).padStart(4, '0');
+}
+
+export function codesFor(words: Phrase['words'], animals: boolean) {
   return animals
-    ? animalFor(index).code
-    : 'U-' + String(index).padStart(4, '0');
+    ? animalsFor(words).map(({ code }) => code)
+    : words.map(({ index }) => universeCode(index));
 }
