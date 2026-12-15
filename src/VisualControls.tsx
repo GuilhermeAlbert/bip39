@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ChevronDown, ScanLine } from "lucide-react";
-import { readCodes, codeFor } from "./visual";
-import type { Phrase } from "./phrase";
+import { readCodes, codeFor } from "@/engine/bip39/visual";
+import type { Phrase } from "@/engine/bip39/phrase";
 
 export function VisualControls({
   phrase,

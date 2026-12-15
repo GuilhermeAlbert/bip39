@@ -1,5 +1,5 @@
-import { type Phrase } from "./phrase";
-import { randomStream } from "./planet";
+import { type Phrase } from "@/engine/bip39/phrase";
+import { randomStream } from "@/lib/planet";
 
 // Coordinates depend only on the word index. Repeated words revisit the same star.
 const stars = Array.from({ length: 2048 }, (_, index) => {

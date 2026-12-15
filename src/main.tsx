@@ -1,6 +1,6 @@
 import { Wallet } from "./Wallet";
 import { VisualControls } from "./VisualControls";
-import { codeFor } from "./visual";
+import { codeFor } from "@/engine/bip39/visual";
 import { Constellation } from "./Constellation";
 import { memo, useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -15,8 +15,8 @@ import {
   Info,
   X,
 } from "lucide-react";
-import { loadGenerator } from "./wasm";
-import { planet } from "./planet";
+import { loadGenerator } from "@/lib/wasm";
+import { planet } from "@/lib/planet";
 import { Creature } from "./Creature";
 import "./style.css";
 

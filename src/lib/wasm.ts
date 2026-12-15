@@ -1,5 +1,5 @@
-import url from "../target/wasm32-unknown-unknown/release/bip39_atlas.wasm?url";
-import { parsePhrase } from "./phrase";
+import url from "../../target/wasm32-unknown-unknown/release/bip39_atlas.wasm?url";
+import { parsePhrase } from "@/engine/bip39/phrase";
 
 export async function loadGenerator() {
   const bytes = await (await fetch(url)).arrayBuffer();
